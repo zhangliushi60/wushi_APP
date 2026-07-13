@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.git
+.gitignore
+README.md
+src/__tests__
+vitest.config.ts
+vitest.e2e.config.ts
+coverage
+.DS_Store
+Thumbs.db

@@ -1,0 +1,299 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// 用户表
+// ============================================
+model User {
+  id              String    @id @default(cuid())
+  phone           String    @unique // 手机号（唯一登录凭证）
+  nickname        String?   @default("备考同学") // 昵称
+  avatar          String?   // 头像URL
+
+  // 会员状态
+  memberType      MemberType @default(FREE) // free / trial / paid
+  memberExpireAt  DateTime? // 会员到期时间
+  trialStartedAt  DateTime? // 试用开始时间
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // 关联
+  answers         UserAnswer[]
+  errorBook       ErrorBook[]
+  orders          Order[]
+  preferences     UserPreference?
+  studyPlans      StudyPlan[]
+
+  @@index([phone])
+  @@index([memberType])
+}
+
+enum MemberType {
+  FREE
+  TRIAL
+  PAID
+}
+
+// ============================================
+// 题目表 - 高项综合知识真题
+// ============================================
+model Question {
+  id             String     @id @default(cuid())
+
+  // 分类信息
+  subject        Subject    @default(COMPREHENSIVE) // 科目：综合知识/案例/论文
+  knowledgeArea  String     // 十大知识领域枚举值
+  difficulty     Int        @default(3) // 1-5星难度
+  type           QuestionType @default(SINGLE_CHOICE) // single_choice / case_analysis / essay
+  year           Int        // 考试年份，如2024、2025
+  chapterOrder   Int?       // 章节排序序号
+
+  // 题目内容(JSON格式存储富文本结构)
+  content        Json       // { stem: "题干", options: ["A选项","B选项","C选项","D选项"], explanation: "基础解析" }
+  answer         String     // 正确答案: A/B/C/D
+
+  // 标签(逗号分隔的字符串)
+  tags           String?    // "ITTO,输入输出工具,项目管理"
+
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  // 关联
+  answers        UserAnswer[]
+  errorBook      ErrorBook[]
+  aiExplanations AiExplanation[]
+
+  @@index([knowledgeArea])
+  @@index([year])
+  @@index([difficulty])
+  @@index([subject])
+}
+
+enum Subject {
+  COMPREHENSIVE // 综合知识
+  CASE_ANALYSIS // 案例分析
+  ESSAY         // 论文写作
+}
+
+enum QuestionType {
+  SINGLE_CHOICE // 单选题
+  CASE_ANALYSIS // 案例分析题
+  ESSAY         // 论文题
+}
+
+// ============================================
+// 答题记录表
+// ============================================
+model UserAnswer {
+  id            String     @id @default(cuid())
+  userId        String
+  questionId    String
+  userAnswer    String     // 用户选择的答案: A/B/C/D
+  isCorrect     Boolean    // 是否正确
+  durationSec   Int        // 答题耗时（秒）
+  source        AnswerSource @default(PRACTICE) // practice / error_review
+
+  createdAt     DateTime   @default(now())
+
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question      Question   @relation(fields: [questionId], references: [id])
+
+  @@index([userId])
+  @@index([questionId])
+  @@index([userId, questionId])
+  @@index([createdAt])
+}
+
+enum AnswerSource {
+  PRACTICE      // 练习模式
+  ERROR_REVIEW  // 错题复习模式
+}
+
+// ============================================
+// 错题本表
+// ============================================
+model ErrorBook {
+  id            String     @id @default(cuid())
+  userId        String
+  questionId    String
+  knowledgeArea String     // 冗余字段便于聚合查询
+  wrongCount    Int        @default(1) // 连续错误次数
+  correctCount  Int        @default(0) // 连续正确次数
+  status        ErrorStatus @default(ACTIVE) // active / mastered
+  lastReviewedAt DateTime? // 最后复习时间
+
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question      Question   @relation(fields: [questionId], references: [id])
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@index([userId, status])
+  @@index([knowledgeArea])
+}
+
+enum ErrorStatus {
+  ACTIVE        // 活跃（需复习）
+  MASTERED     // 已掌握
+}
+
+// ============================================
+// AI解析缓存表
+// ============================================
+model AiExplanation {
+  id              String   @id @default(cuid())
+  questionId      String   @unique // 每题仅缓存最新一份AI解析
+  content         String   // AI生成的解析内容(JSON或Markdown)
+  model           String   // 使用的模型名称: deepseek-v3 / gpt-4o-mini
+  confidence      Float?   // 可信度评分 0-1
+  cacheHitCount   Int      @default(0) // 缓存命中次数统计
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  question        Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([model])
+  @@index([cacheHitCount])
+}
+
+// ============================================
+// 订单表
+// ============================================
+model Order {
+  id                String       @id @default(cuid())
+  orderNo           String       @unique // 业务订单号（如WU+时间戳+随机）
+  userId            String
+  plan              PlanType     @default(MONTHLY) // monthly
+  amount            Decimal      @db.Decimal(10, 2) // 金额（单位元）
+  payMethod         PayMethod?    // wechat / alipay
+  payTransactionId  String?      // 第三方支付流水号
+  status            OrderStatus  @default(PENDING) // pending -> paid / fail / refunded
+
+  paidAt            DateTime?    // 支付完成时间
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user              User         @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([orderNo])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum PlanType {
+  MONTHLY
+}
+
+enum PayMethod {
+  WECHAT
+  ALIPAY
+}
+
+enum OrderStatus {
+  PENDING    // 待支付
+  PAID       // 已支付
+  FAIL       // 支付失败
+  REFUNDED   // 已退款
+}
+
+// ============================================
+// 用户备考偏好表（千人千面核心）
+// ============================================
+model UserPreference {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  examType          String   // 考试类型: 信息系统项目管理师 / PMP / 系统集成项目管理工程师
+  targetDate        DateTime? // 目标考试日期
+  availableMinutesPerDay Int  @default(60) // 每日可用学习时间（分钟）
+  weakAreas         String   // 薄弱知识领域，JSON数组: ["整合管理","范围管理"]
+  learningGoal      String   @default("PASS") // PASS=通过, HIGH_SCORE=高分
+  onboardingCompleted Boolean @default(false)
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================
+// AI学习计划表
+// ============================================
+model StudyPlan {
+  id            String     @id @default(cuid())
+  userId        String
+  date          DateTime   // 计划日期（精确到天）
+  status        PlanStatus @default(ACTIVE)
+  aiGenerated   Json?      // AI生成的完整计划JSON（保留原始数据）
+  overview      String?    // 今日学习主线概述
+  focusTip      String?    // 今日重点提示
+  totalEstimatedMinutes Int @default(0)
+  completedTaskCount Int    @default(0)
+  totalTaskCount Int        @default(0)
+
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks         StudyTask[]
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+enum PlanStatus {
+  ACTIVE    // 进行中
+  COMPLETED // 已完成
+  PARTIAL   // 部分完成
+}
+
+// ============================================
+// 学习任务表
+// ============================================
+model StudyTask {
+  id              String     @id @default(cuid())
+  planId          String
+  type            TaskType   // STUDY / PRACTICE / REVIEW
+  title           String     // 任务标题
+  description     String?    // 任务描述
+  knowledgeArea   String?    // 关联知识领域
+  estimatedMinutes Int        @default(15)
+  questionCount   Int        @default(0) // 预计做题数
+  completed       Boolean    @default(false)
+  completedAt     DateTime?  // 完成时间
+  actualMinutes   Int?       // 实际耗时（分钟）
+  feedback        FeedbackType? // 用户反馈：太难/太简单/正好
+  order           Int        @default(0)
+
+  createdAt       DateTime   @default(now())
+
+  plan            StudyPlan  @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+}
+
+enum TaskType {
+  STUDY    // 学习新知识
+  PRACTICE // 刷题练习
+  REVIEW   // 复习/错题回顾
+}
+
+enum FeedbackType {
+  TOO_EASY   // 太简单
+  TOO_HARD   // 太难
+  JUST_RIGHT // 正好
+}

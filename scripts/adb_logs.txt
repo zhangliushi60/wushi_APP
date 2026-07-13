@@ -1,0 +1,502 @@
+--------- beginning of system
+07-09 21:14:52.378  4680  7964 I SmartPower: com.wushinative/10315(18264): background->idle(3009ms) R(become background) adj=0.
+07-09 21:14:52.379  4680  7964 W ActivityManager: Idling uid u0a315 from package com.wushinative user 0
+--------- beginning of main
+07-09 21:14:52.379 10676 13579 I IMiChargeUtils: getMiChargePath path:fg1_cycle,value:78
+07-09 21:14:52.380 10676 13579 I BatteryHeathManagerImp: getBatteryCycleCount1: 78
+07-09 21:14:52.384  4680  7853 I MiuiNetworkPolicy: updateUidState uid = 10315, uidState = 12
+07-09 21:14:52.389  4680  9085 W ActivityManagerServiceImpl: Sending non-protected broadcast xiaomi.intent.action.DEVICE_STATE from system 8742:com.android.phone/1001 pkg com.android.phone. Callers=
+07-09 21:14:52.396  2852 23595 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/fg_master/soh value = 99
+07-09 21:14:52.396 10676 13579 I IMiChargeUtils: getMiChargePath path:fg1_soh,value:99
+07-09 21:14:52.397 10676 13579 I BatteryHeathManagerImp: getRawSoh1: 99
+07-09 21:14:52.405  2852 23596 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/fg_master/ui_soh value = 100 0 0 0 100 100 100 100 100 99 68
+07-09 21:14:52.406 10676 13579 I IMiChargeUtils: getMiChargePath path:ui_soh,value:100 0 0 0 100 100 100 100 100 99 68
+07-09 21:14:52.409 10676 13579 I BaseHealthManager: checkComputeSoh isFirstBattery:true,cycleCount:78,rawSoh:99
+07-09 21:14:52.410 10676 13579 I BatteryCheckChangedManagerNew: getBatteryCheckSuccess: true
+07-09 21:14:52.410 10676 13579 I BaseHealthManager: same cycle return!!!
+07-09 21:14:52.449 18264 23496 I com.wushinative: This is non sticky GC, maxfree is 33554432 minfree is 8388608
+07-09 21:14:52.449 18264 23496 I com.wushinative: Background concurrent copying GC freed 48MB AllocSpace bytes, 451(10MB) LOS objects, 74% free, 13MB/52MB, paused 268us,187us total 307.096ms
+07-09 21:14:52.476 18264 18264 W FinalizerDaemon: type=1400 audit(0.0:1505379): avc:  denied  { getopt } for  path="/dev/socket/usap_pool_primary" scontext=u:r:untrusted_app:s0:c59,c257,c512,c768 tcontext=u:r:zygote:s0 tclass=unix_stream_socket permissive=0 app=com.wushinative
+07-09 21:14:52.614  8742  9286 D JavaheapMonitor: Java heap used=24M max=256M, proc: com.android.phone
+07-09 21:14:52.614  8742  9286 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:52.641  4680  7850 D PowerManagerService: [xiaomi_power]acquireWakeLockInternal: lock=37321807, flags=0x1, tag="NetworkStats", ws=null, uid=1000, pid=4680
+07-09 21:14:52.649  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:14:52.663 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:14:52.665 13197 14090 W lyra-conn-phys: PhysConnHandler::StartKeepAliveTimer:616 send ignore, screen is off, phys_conn_id=CB8A6FC8
+07-09 21:14:52.671  4680  7850 D PowerManagerService: [xiaomi_power]releaseWakeLockInternal: lock=37321807 [NetworkStats], flags=0x0
+07-09 21:14:52.678 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:14:52.678 13197 14090 W lyra-conn-phys: PhysConnHandler::StartKeepAliveTimer:616 send ignore, screen is off, phys_conn_id=47CE6B29
+07-09 21:14:52.826  4680  5187 I SmartPower: com.miui.voicetrigger/10194(13911): idle->background(150604ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=200.
+07-09 21:14:52.828 10972 10972 I AIRC_BatteryChangedPerception: calculatingBatteryChange true currBatteryStatus:charging, lastBatteryStatus:charging, currBatteryLevel:78, lastBatteryLevel:77
+07-09 21:14:52.829 10972 19259 I AIRC_CounterTrack: collect: signal-zw
+07-09 21:14:52.830 10972 19259 I MMKV    : <MMKV.cpp:1182::sync> MMKV::sync, SyncFlag = 1
+07-09 21:14:52.830 10972 13253 I AIRC_PerceptionEventBus: event=BatteryChangedEvent,traceId=a2d0a5baded94a129188bd1941370557 send result=true
+07-09 21:14:52.831 10972 13255 I AIRC_Cognition_CognitionTriggerManager: dispatchEvent event=BatteryChangedEvent, traceId=a2d0a5baded94a129188bd1941370557
+07-09 21:14:52.831 10972 19259 I AIRC_CounterTrack: collect: base_event-BatteryChangedEvent
+07-09 21:14:52.831 10972 19259 I MMKV    : <MMKV.cpp:1182::sync> MMKV::sync, SyncFlag = 1
+07-09 21:14:52.832  4680  5187 W BroadcastQueue: SmartPower Denial: receiving Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } ordered=false from null (uid 1000) to ProcessRecord{573a486 9635:com.tencent.mm/u0a345}
+07-09 21:14:52.832  4680  5187 W BroadcastQueue: SmartPower Denial: receiving Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } ordered=false from null (uid 1000) to ProcessRecord{573a486 9635:com.tencent.mm/u0a345}
+07-09 21:14:52.832 10972 13255 I AIRC_CognitionEnableManager: LocationChange enable: true
+07-09 21:14:52.832  4680  5187 I SmartPower: com.xiaomi.mis/10164(503): idle->background(150610ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=200.
+07-09 21:14:52.833 10972 13255 I AIRC_CognitionEnableManager: FrequentLocationCognition enable: true
+07-09 21:14:52.833   503   503 I ICT     : MIS-COMMON-MobilePhone:MobilePhoneController:onReceive action=android.intent.action.BATTERY_CHANGED
+07-09 21:14:52.833  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.834 10972 13255 I AIRC_CognitionEnableManager: MetroCodeCognition enable: true
+07-09 21:14:52.834   503   503 I ICT     : MIS-COMMON-PhoneBusinessProxyManager:handleReportPropsChanged: valueList=[78] descriptions=[Mobile Phone.Battery.Charging State] to.size 0
+07-09 21:14:52.834   503   503 D ICT     : MIS-COMMON-MobilePhone:MobilePhoneController:onReceive: batteryLevel = 78
+07-09 21:14:52.834  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.834  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.834 10972 13255 I AIRC_CognitionEnableManager: TravelCognition enable: true
+07-09 21:14:52.834  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.834  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.835  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.835 10972 13255 I AIRC_CognitionEnableManager: ScanCodeCognition enable: true
+07-09 21:14:52.835  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.835  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.835  4680  5187 W BroadcastQueue: Greezer Denial: sending Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }, action: android.intent.action.BATTERY_CHANGED from null (uid=1000) due to receiver ProcessRecord{4170469 4756:com.ss.android.yumme.video/u0a339} (uid 10339) need cached broadcast
+07-09 21:14:52.835 10972 13255 I AIRC_CognitionEnableManager: GeekCognition enable: true
+07-09 21:14:52.836 10972 13255 I AIRC_CognitionEnableManager: AudioCognition enable: true
+07-09 21:14:52.837 10972 13255 I AIRC_CognitionEnableManager: BatteryCognition enable: true
+07-09 21:14:52.837 10972 13255 I AIRC_LocationChange: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.837 10972 13255 I AIRC_FrequentLocationCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.837 10972 13255 I AIRC_MetroCodeCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.838  4680  5187 I SmartPower: com.xiaomi.market/10175(8123): idle->background(150613ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=699.
+07-09 21:14:52.838 10972 13255 I AIRC_TravelCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.838 10972 13255 I AIRC_ScanCodeCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.838  4680  5187 I SmartPower: com.miui.powerinsight/10222(21911): idle->background(150615ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=800.
+07-09 21:14:52.838 10972 13255 I AIRC_GeekCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.838 10972 13255 I AIRC_AudioCognition: dispatchEvent needHandle:false, event:BatteryChangedEvent
+07-09 21:14:52.839 10972 13255 I AIRC_BatteryCognition: dispatchEvent needHandle:true, event:BatteryChangedEvent
+07-09 21:14:52.839 10972 13255 I AIRC_Cognition_BatteryCognitionTrigger: handleChargingEvent diffTime is too short
+07-09 21:14:52.839  4680  5187 W BroadcastQueue: SmartPower Denial: receiving Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } ordered=false from null (uid 1000) to ProcessRecord{e5d8195 27958:com.tencent.mm:appbrand0/u0a345}
+07-09 21:14:52.840  4680  5187 I SmartPower: com.xiaomi.market:widgetProvider/10175(14664): idle->background(150616ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=699.
+07-09 21:14:52.842 10972 13319 I AIRC_Cognition_CognitionTriggerManager: not in test mode
+07-09 21:14:52.847 21911 21911 D PowerInsight_DataCollectService: handle event:SCHED_BATTERY_LEVEL
+07-09 21:14:52.847 21911 21987 D PowerInsight_GPUCollector: handleWorkerMessage 11
+07-09 21:14:52.847 21911 22006 D PowerInsight_CameraCollector: handleWorkerMessage---:11
+07-09 21:14:52.847 21911 21999 D PowerInsight_ModemCollector: handleWorkerMessage---:11
+07-09 21:14:52.848 21911 21987 D PowerInsight_GPUCollector: handleWorkerMessage before assignment mTimeStamp 2026-07-09 21:12:19
+07-09 21:14:52.848 21911 21991 D PowerInsight_WifiCollector: handleWorkerMessage SCHED_BATTERY_LEVEL
+07-09 21:14:52.848 21911 21987 D PowerInsight_GPUCollector: handleWorkerMessage after assignment mTimeStamp 2026-07-09 21:14:52
+07-09 21:14:52.848 21911 22015 D PowerInsight_StandbyCollector: handleWorkerMessage 11
+07-09 21:14:52.848 21911 22020 D PowerInsight_EventCollector: handleWorkerMessage is:11---1783602892847
+07-09 21:14:52.848 21911 22021 D PowerInsight_UploadCollector: handleWorkerMessage is:SCHED_BATTERY_LEVEL
+07-09 21:14:52.848 21911 22016 D PowerInsight_AudioCollector: handleWorkerMessage 11
+07-09 21:14:52.848 21911 22018 D PowerInsight_BluetoothCollector: handleWorkerMessage 11
+07-09 21:14:52.848 21911 22018 D PowerInsight_BluetoothCollector: handleWorkerMessage assign value, mTimeStamp format 2026-07-09 21:14:52
+07-09 21:14:52.848 21911 21986 D PowerInsight_CPUCollector: handleWorkerMessage is:11---1783602892847---true
+07-09 21:14:52.848 21911 21990 D PowerInsight_DDRCollector: handleWorkerMessage SCHED_BATTERY_LEVEL
+07-09 21:14:52.848 21911 21995 D PowerInsight_BatteryCollector:  =========================collect: 11
+07-09 21:14:52.918  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+07-09 21:14:52.924  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+07-09 21:14:52.924  4680  7873 D InetDiagMessage: Destroyed live tcp sockets for uids={10315} in 15ms
+07-09 21:14:52.927  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+07-09 21:14:52.930  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+07-09 21:14:52.930  4680  7873 D InetDiagMessage: Destroyed live tcp sockets for uids={20315} in 5ms
+07-09 21:14:53.002  4680  4854 I system_server: This is sticky GC, maxfree is 33554432 minfree is 8388608
+07-09 21:14:53.002  4680  4854 I system_server: Background young concurrent copying GC freed 76MB AllocSpace bytes, 422(8636KB) LOS objects, 35% free, 149MB/232MB, paused 543us,434us total 172.802ms
+07-09 21:14:53.022  4680  4856 W System  : A resource failed to call release. 
+07-09 21:14:53.027  4680  5171 D JavaheapMonitor: Java heap used=149M max=512M, proc: system_server
+07-09 21:14:53.027  4680  5171 V JavaheapMonitor: Check java heap usage finished! Next check delay: 180000
+07-09 21:14:53.105  4680  7964 I SmartPower: com.google.android.webview:webview_service/10195(27805): background->idle(3013ms) R(service end com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer) adj=699.
+07-09 21:14:53.129  8388  9292 D JavaheapMonitor: Java heap used=5M max=256M, proc: com.android.bluetooth
+07-09 21:14:53.129  8388  9292 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:53.175 18264 23601 D ProfileInstaller: Installing profile for com.wushinative
+07-09 21:14:53.333  4680  4859 D MiuiInputManagerService: unregisterSrollToTopListener, windowId: 236754285
+07-09 21:14:53.334 18264 18264 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda16@164b731
+07-09 21:14:53.334  4680  4859 D CoreBackPreview: Window{11d7bd1 u0 PopupWindow:ddcd74a}: Setting back callback null
+07-09 21:14:53.341  8806  8806 I MamlViewContainer: executeCommand: pause
+07-09 21:14:53.342  8806  8806 I MamlViewContainer: onPause: 
+07-09 21:14:53.342  8806  8806 D MamlView: onPause
+07-09 21:14:53.342  8806  8806 D AODWakeLock: longWakeLock : release from:MamlViewContainer hold:true
+07-09 21:14:53.343  4680  4859 D PowerManagerService: [xiaomi_power]releaseWakeLockInternal: lock=162975492 [MamlViewContainer], flags=0x0
+07-09 21:14:53.345  8806  8806 D AODWakeLock: longWakeLock : release after:MamlViewContainer hold:false
+07-09 21:14:53.347  8742  9648 D FiveGPowerController: PowerSaveOpt: processBatteryStateChange batteryLevel=78
+07-09 21:14:53.355  4680  9083 D MiuiRefreshRatePolicy: reset
+07-09 21:14:53.356  4680  9083 D DisplayContentStubImpl: onNewImeFrame: isImeVisible = false, imeFrame = Rect(0, 0 - 0, 0)
+07-09 21:14:53.356  4680  9083 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.356  4680  9083 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.356  4680  9083 D BarFollowAnimation: isAppBarAndVisibleCheck.....
+07-09 21:14:53.357  4680  9083 D BarFollowAnimation: isAppTaskBarOnTop win:Window{2a000c7 u0 NotificationShade} (mCurrentTopTask:Task{399286e #342 type=standard A=10315:com.wushinative} : true); (mAssociatedTask:null : false); (mHomeTask:Task{f220f3b #96 type=home} : false); mReparentToOriginParent:true mLastAppBarVisible:true mLastHomeBarVisible:false
+07-09 21:14:53.357  4680  9083 D MiuiRefreshRatePolicy: reset
+07-09 21:14:53.358  4680  9083 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.358  4680  9083 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =150 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+07-09 21:14:53.359 18264 18264 W InsetsSource: Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =150 hasIntersection =false
+07-09 21:14:53.578 10676   787 W BpBinder: PerfMonitor binderTransact: time=1224ms interface=com.android.internal.app.IBatteryStats code=29
+07-09 21:14:53.632 10676   787 D BatteryHistory: batteryState : 10151981197_100_0_3_169199_0,10193725177_61_4_2_695_0,10194851798_64_0_3_18_0,10194874054_64_4_2_0_0,10195171316_66_0_3_4_0,10195186464_66_4_2_0_0,10195617301_67_0_3_7_0,10196249945_66_0_2_10_0,10196250038_66_1_2_0_0,
+07-09 21:14:53.632 10676   787 I BatteryHistoryLoadMgr: lastIncreasingIntervalStartIndex=0
+07-09 21:14:53.632 10676   787 W BatteryHistoryLoadMgr: get firstHistoryInfo time: 10151981197
+07-09 21:14:53.634 10676   787 I BatteryDataUtils: usageRealTime = 42414129000
+07-09 21:14:53.634 10676   787 D BatteryHistoryLoadMgr: getHistoryInfo end
+07-09 21:14:53.635  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/quick_charge_type value = 1
+07-09 21:14:53.635 10676   787 E IMiCharge: MiCharge method 23 val = 1
+07-09 21:14:53.635 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getQuickChargeType,value:1
+07-09 21:14:53.636  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/quick_charge_type value = 1
+07-09 21:14:53.636 10676   787 E IMiCharge: MiCharge method 23 val = 1
+07-09 21:14:53.636 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getQuickChargeType,value:1
+07-09 21:14:53.637 10676   787 I BatteryChargeTimeHelper: calculateTimeByHistory chargeDetail leftChargeTime: 9071216  startLevel: 67  endLevel: 78
+07-09 21:14:53.637 10676   787 I PowerUtils: Device name:pandora
+07-09 21:14:53.637 10676   787 W PowerUtils: should not use this capacity value 6300
+07-09 21:14:53.637  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/quick_charge_type value = 1
+07-09 21:14:53.638 10676   787 E IMiCharge: MiCharge method 23 val = 1
+07-09 21:14:53.638 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getQuickChargeType,value:1
+07-09 21:14:53.638 10676   787 I PowerUtils: Device name:pandora
+07-09 21:14:53.638 10676   787 W PowerUtils: should not use this capacity value 6300
+07-09 21:14:53.638  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/quick_charge_type value = 1
+07-09 21:14:53.638 10676   787 E IMiCharge: MiCharge method 23 val = 1
+07-09 21:14:53.638 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getQuickChargeType,value:1
+07-09 21:14:53.638 10676   787 W BatteryChargeTimeHelper: Use max, leftChargeTime 2h31m11s216ms maxChargeTime 46m12s
+07-09 21:14:53.639  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/quick_charge_type value = 1
+07-09 21:14:53.639 10676   787 E IMiCharge: MiCharge method 23 val = 1
+07-09 21:14:53.639 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getQuickChargeType,value:1
+07-09 21:14:53.639 10676   787 I BatteryChargeTimeHelper: Mixed(calc) charge time, 0.22 1h36m11s626ms
+07-09 21:14:53.639  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_common/real_type value = PD
+07-09 21:14:53.639 10676   787 E IMiCharge: MiCharge method 4 val = PD
+07-09 21:14:53.639 10676   787 I IMiChargeUtils: getIMiChargeStringValue method:getBatteryChargeType,value:PD
+07-09 21:14:53.639 10676   787 I IMiChargeUtils: getBatteryChargeType : PD
+07-09 21:14:53.639 10676   787 I ChargeTimeUtilsV2: chargeType:PD
+07-09 21:14:53.640 10676   787 I PowerFeatureUtils: getVendorName:qcom
+07-09 21:14:53.640 10676   787 I BatteryChargeTimeHelper: Left charge time in if, 0.22 1h36m11s626ms
+07-09 21:14:53.651  4096 21358 I  CmdControl: [getCmdData:342][send] cmd :HeartBeat, seq: 102, length: 25
+07-09 21:14:53.695  4096 21358 I  CmdControl: [onRecvCmd:1232][DID8899:CMD_f965]CmdSource::onRecvCmd [recv seq]: 102, type: HeartBeat_Ack, size: 0
+07-09 21:14:54.004  4680  5294 D AurogonBandwidthController: skinTemperature:33.696
+07-09 21:14:54.006  4680  7927 D GreezeManager: freezeBinder pid=27461 block=true state=-11
+07-09 21:14:54.016  4680  7927 D GreezeManager: freezeBinder pid=9635 block=true state=-11
+07-09 21:14:54.035  4680  7927 D GreezeManager: FZ uid = 10345 reason =PACKET success !
+07-09 21:14:54.036  4680  7927 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' ACQ=-14s952ms (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: true, procState: 10, reason: greeze
+07-09 21:14:54.041  4680  7927 D ActionExecute: frozen uid = 10345 reason=PACKET
+07-09 21:14:54.041  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :true
+07-09 21:14:54.042  4680  7927 D ActionExecute: setPkgData uid = 10345 time=0
+07-09 21:14:54.042  4680  7927 D ExternalInterface: setUidState, uid = 10345 allow = false
+07-09 21:14:54.075  4680  9052 D GreezeManager: THAW uid = 10345 pid = [ 9635 24674 27461 27958 ]  reason : Check Binder caller : 1
+07-09 21:14:54.076  4680  9052 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' DISABLED (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: false, procState: 10, reason: greeze
+07-09 21:14:54.077  4680  9052 D ExternalInterface: setUidState, uid = 10345 allow = true
+07-09 21:14:54.079  4680  7927 D ActionExecute: setPkgData uid = 10345 time=3000
+07-09 21:14:54.082  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :false
+07-09 21:14:54.110 13428 14059 D JavaheapMonitor: Java heap used=5M max=256M, proc: com.xiaomi.aicr
+07-09 21:14:54.117 13428 14059 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:54.205 16863 17004 I dist:vtcamera:PhoneTemperatureReader: onEvent: null
+07-09 21:14:54.206  2850  3299 D DisplayEffect: thermalTemperatureChange current state is not power on, skipping it
+07-09 21:14:54.207  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:14:54.208  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:14:54.209  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:14:54.209 16863 18098 I dist:vtcamera:PhoneTemperatureReader: read-temp:33904
+07-09 21:14:54.209 16863 18098 D dist:vtcamera:PhoneTemperatureNotifier: tempV=33904, highTemperature state=false
+07-09 21:14:54.210  2850  3145 D DisplayEffect: thermalTemperatureChange current state is not power on, skipping it
+07-09 21:14:54.216 20154 22806 D hyper_gallery_app: <rt-app-11-app_gallery::data_sync::utils::temperature_monitor:162>: current temp: 33904
+07-09 21:14:54.394  2572  2581 D vendor.xiaomi.hardware.mimd2-service: psi 10  is reloaded.
+07-09 21:14:54.724 10052 12494 D JavaheapMonitor: Java heap used=16M max=256M, proc: com.xiaomi.bluetooth
+07-09 21:14:54.724 10052 12494 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:54.801 14775 21521 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.xiaomi.mi_connect_service:idm
+07-09 21:14:54.802 14775 21521 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:54.942  4096  6034 D JavaheapMonitor: Java heap used=6M max=256M, proc: com.milink.service:audio
+07-09 21:14:54.942  4096  6034 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:55.118  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+07-09 21:14:55.122  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+07-09 21:14:55.122  4680  7873 D InetDiagMessage: Destroyed live tcp sockets for uids={10195} in 9ms
+07-09 21:14:55.126  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+07-09 21:14:55.129  4680  7873 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+07-09 21:14:55.130  4680  7873 D InetDiagMessage: Destroyed live tcp sockets for uids={20195} in 7ms
+07-09 21:14:55.296 11338 11439 D QLM-Service: check_headroom_zone: Timer EVT, Temp: 40958
+07-09 21:14:55.377  4680  5164 D HANGTASK: IOCTL_HANG_MON_Kick IOCTL,cmd= 2147774474, lParam=120. 
+07-09 21:14:55.542  8888 12479 D JavaheapMonitor: Java heap used=11M max=256M, proc: com.xiaomi.subscreencenter
+07-09 21:14:55.542  8888 12479 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:55.653  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:14:55.827  4680  7964 I SmartPower: com.miui.voicetrigger/10194(13911): background->idle(3001ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=200.
+07-09 21:14:55.838  4680  7964 I SmartPower: com.xiaomi.mis/10164(503): background->idle(3006ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=200.
+07-09 21:14:55.842  4680  7964 I SmartPower: com.miui.powerinsight/10222(21911): background->idle(3003ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=800.
+07-09 21:14:55.843  4680  7964 I SmartPower: com.xiaomi.market:widgetProvider/10175(14664): background->idle(3003ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=699.
+07-09 21:14:55.843  4680  7964 I SmartPower: com.xiaomi.market/10175(8123): background->idle(3006ms) R(broadcast start Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }) adj=699.
+07-09 21:14:56.007  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:14:56.082 10751 22285 D JavaheapMonitor: Java heap used=15M max=256M, proc: com.xiaomi.metoknlp
+07-09 21:14:56.082 10751 22285 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:56.516 13697 20460 D powerkeeper.dfsobserve: board ready to handle temperature change
+07-09 21:14:56.516 13697 22404 D powerkeeper.dfscpucol: handleTemperatureChange: temp=33904
+07-09 21:14:56.860  9248 22252 D JavaheapMonitor: Java heap used=3M max=256M, proc: system
+07-09 21:14:56.860  9248 22252 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.139 11403 20956 D JavaheapMonitor: Java heap used=8M max=256M, proc: com.xiaomi.xmsf
+07-09 21:14:57.140 11403 20956 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.227  2798 31261 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xe2
+07-09 21:14:57.229  3776  3776 I cnss-daemon: nl80211 response handler invoked
+07-09 21:14:57.229  3776  3776 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 226  received
+07-09 21:14:57.269 26235 29185 D JavaheapMonitor: Java heap used=7M max=256M, proc: com.miui.analytics
+07-09 21:14:57.269 26235 29185 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.361 23173 24455 D JavaheapMonitor: Java heap used=10M max=256M, proc: com.xiaomi.xmsf:services
+07-09 21:14:57.361 23173 24455 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.400  4680  7888 D PKMSImpl: preCheckUidPermission: permission　denied, perm=android.permission.WRITE_SECURE_SETTINGS
+07-09 21:14:57.470  8407 12539 D JavaheapMonitor: Java heap used=8M max=256M, proc: .dataservices
+07-09 21:14:57.471  8407 12539 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.689  9934 21929 D JavaheapMonitor: Java heap used=18M max=256M, proc: com.qualcomm.location
+07-09 21:14:57.689  9934 21929 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:57.775 25860 26708 D JavaheapMonitor: Java heap used=4M max=256M, proc: android.process.media
+07-09 21:14:57.775 25860 26708 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:58.008  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:14:58.117  1597  2220 D JavaheapMonitor: Java heap used=11M max=256M, proc: com.milink.crossdeviceservice
+07-09 21:14:58.117  1597  2220 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:58.470 10489 12079 D JavaheapMonitor: Java heap used=11M max=256M, proc: com.miui.personalassistant
+07-09 21:14:58.470 10489 12079 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:58.652  4096 21358 I  CmdControl: [getCmdData:342][send] cmd :HeartBeat, seq: 103, length: 25
+07-09 21:14:58.655  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:14:58.831  4096 21358 I  CmdControl: [onRecvCmd:1232][DID8899:CMD_f965]CmdSource::onRecvCmd [recv seq]: 103, type: HeartBeat_Ack, size: 0
+07-09 21:14:58.904 13197 21350 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.xiaomi.mi_connect_service
+07-09 21:14:58.905 13197 21350 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:58.925 10820 21893 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.xiaomi.location.fused
+07-09 21:14:58.926 10820 21893 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:59.069 15111 15334 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.xiaomi.joyose
+07-09 21:14:59.070 15111 15334 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:59.101  4680  7927 D GreezeManager: freezeBinder pid=27461 block=true state=-11
+07-09 21:14:59.111  4680  7927 D GreezeManager: freezeBinder pid=9635 block=true state=-11
+07-09 21:14:59.131  4680  7927 D GreezeManager: FZ uid = 10345 reason =check binder success !
+07-09 21:14:59.132  4680  7927 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' ACQ=-5s56ms (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: true, procState: 10, reason: greeze
+07-09 21:14:59.134  4680  7927 D ActionExecute: frozen uid = 10345 reason=check binder
+07-09 21:14:59.134  4680  7927 D ActionExecute: setPkgData uid = 10345 time=0
+07-09 21:14:59.134  4680  7927 D ExternalInterface: setUidState, uid = 10345 allow = false
+07-09 21:14:59.168  4680 11583 D GreezeManager: THAW uid = 10345 pid = [ 9635 24674 27461 27958 ]  reason : Check Binder caller : 1
+07-09 21:14:59.168  4680 11583 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' DISABLED (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: false, procState: 10, reason: greeze
+07-09 21:14:59.170  4680 11583 D ExternalInterface: setUidState, uid = 10345 allow = true
+07-09 21:14:59.170  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :true
+07-09 21:14:59.172  4680  7927 D ActionExecute: setPkgData uid = 10345 time=3000
+07-09 21:14:59.175  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :false
+07-09 21:14:59.661 29787 31824 D JavaheapMonitor: Java heap used=3M max=512M, proc: com.miui.core
+07-09 21:14:59.662 29787 31824 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:14:59.765 24484 24765 D JavaheapMonitor: Java heap used=8M max=256M, proc: com.xiaomi.simactivate.service
+07-09 21:14:59.766 24484 24765 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:00.014  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:15:00.303 11338 11439 D QLM-Service: check_headroom_zone: Timer EVT, Temp: 40209
+07-09 21:15:00.359  4680  6371 D AlarmManager: [xiaomi_power]sending alarm Alarm{b7d5ff3 type 3 origWhen 672391405 whenElapsed 672391405 android} with listener tag TIME_TICK stats tag *alarm*:TIME_TICK package name android at 672391763 ms
+07-09 21:15:00.360  4680  6371 E AlarmManager: not align this alarm: Alarm{164c153 type 3 origWhen 672451404 whenElapsed 672451404 android}, reason=1
+07-09 21:15:00.360  4680  6371 D AlarmManager: mBroadcastRefCount -> 1
+07-09 21:15:00.361  4680  6371 D PowerManagerService: [xiaomi_power]acquireWakeLockInternal: lock=165574859, flags=0x1, tag="*alarm*", ws=WorkSource{1000 chains=WorkChain{(10308), (1000, JobScheduler)}}, uid=1000, pid=4680
+07-09 21:15:00.361  4680  6371 D AlarmManager: [xiaomi_power]sending alarm Alarm{1e7a733 type 2 origWhen 672391763 whenElapsed 672391763 android} with listener tag null stats tag *walarm*:miui.intent.action.CYCLE_CHECK package name android at 672391763 ms
+07-09 21:15:00.363  4680  6371 W ActivityManagerServiceImpl: Sending non-protected broadcast miui.intent.action.CYCLE_CHECK from system uid 1000 pkg android. Callers=com.android.server.am.BroadcastController.checkBroadcastFromSystem:2218 com.android.server.am.BroadcastController.broadcastIntentLockedTraced:1703 com.android.server.am.BroadcastController.broadcastIntentLocked:857 com.android.server.am.BroadcastController.broadcastIntentInPackage:824 com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage:18839 
+07-09 21:15:00.363  4680  6371 D AlarmManager: mBroadcastRefCount -> 2
+07-09 21:15:00.365  4680  4680 D AlarmManager: mBroadcastRefCount -> 1
+07-09 21:15:00.366  4680  4680 D AlarmManager: mPendingIntent -> null
+07-09 21:15:00.382  4680  5187 D CompatChangeReporter: Compat change id reported: 313677553; UID 10133; state: ENABLED
+07-09 21:15:00.387  4680  7853 I MiuiNetworkPolicy: updateUidState uid = 10177, uidState = 17
+07-09 21:15:00.387  4680  7853 I MiuiNetworkPolicy: updateUidState uid = 10096, uidState = 17
+07-09 21:15:00.389  4680  4680 E AlarmManager: not align this alarm: Alarm{bf01faf type 2 origWhen 672421792 whenElapsed 672421792 android}, reason=1
+07-09 21:15:00.389  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/power_supply/battery/temp value = 343
+07-09 21:15:00.390  4680  4946 E IMiCharge: MiCharge method 9 val = 343
+07-09 21:15:00.390  2852  2852 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = /sys/class/xm_power/charger/charger_thermal/wired_ctrl_limit value = 0
+07-09 21:15:00.391  4680  4946 E IMiCharge: MiCharge method 10 val = 0
+07-09 21:15:00.392  4680  4680 D AlarmManager: mBroadcastRefCount -> 0
+07-09 21:15:00.392  4680  4680 D AlarmManager: mPendingIntent -> PendingIntent{5897dcb: PendingIntentRecord{5e099a8 android broadcastIntent}}
+07-09 21:15:00.393  4680  4680 D PowerManagerService: [xiaomi_power]releaseWakeLockInternal: lock=165574859 [*alarm*], flags=0x0
+07-09 21:15:00.400  8806  8806 E VRI[NotificationShade]: performDraw: Not drawing due to screen off
+07-09 21:15:00.401  8806  8806 D MiuiClockController: Listener updateTime
+07-09 21:15:00.402  8498 12445 D JavaheapMonitor: Java heap used=16M max=256M, proc: .qms
+07-09 21:15:00.402  8498 12445 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:00.407  8806  8806 E AnimationHelper: updateTime sToAod:true mHasNotification: true, mClockType: classic_max
+07-09 21:15:00.407  8806  8806 D MiuiClockController: Listener updateTime
+07-09 21:15:00.436  8806  8806 D NotificationHeaderExpandController: onExpansionChanged: progress =  1.0
+07-09 21:15:00.437  8806  8806 E VRI[NotificationShade]: performDraw: Not drawing due to screen off
+07-09 21:15:00.437  8806  8806 D NotificationHeaderExpandController: onExpansionChanged: progress =  1.0
+07-09 21:15:00.437  8806  8806 E VRI[StatusBar]: performDraw: Not drawing due to screen off
+07-09 21:15:00.438  8806  8806 E VRI[StatusBar1]: performDraw: Not drawing due to screen off
+07-09 21:15:00.582  8580 12533 D JavaheapMonitor: Java heap used=2M max=256M, proc: org.codeaurora.ims
+07-09 21:15:00.583  8580 12533 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:00.614 10972 18637 D JavaheapMonitor: Java heap used=25M max=256M, proc: com.xiaomi.aicr:cognitionService
+07-09 21:15:00.615 10972 18637 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:00.788 16863 18352 D JavaheapMonitor: Java heap used=7M max=256M, proc: com.xiaomi.vtcamera
+07-09 21:15:00.788 16863 18352 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:00.876 21911 22046 D JavaheapMonitor: Java heap used=10M max=256M, proc: com.miui.powerinsight
+07-09 21:15:00.876 21911 22046 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:01.065  4680  9643 D SLM-SRV-SLAService: checktemp temperature = 33904 temperature_average = 33743 isPerformanceMode = false thermal_enable_slm = true
+07-09 21:15:01.656  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:15:01.958 22190 22881 D JavaheapMonitor: Java heap used=16M max=256M, proc: com.xiaomi.account
+07-09 21:15:01.958 22190 22881 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:02.013  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:15:02.120  9074  9994 D JavaheapMonitor: Java heap used=24M max=256M, proc: com.miui.daemon
+07-09 21:15:02.121  9074  9994 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:02.332  7413  7413 I adbd    : in ShellService: export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200'
+07-09 21:15:02.377 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:15:02.378 13197 14090 W lyra-conn-phys: PhysConnHandler::StartKeepAliveTimer:616 send ignore, screen is off, phys_conn_id=47CE6B29
+07-09 21:15:02.450  2572  2584 D vendor.xiaomi.hardware.mimd2-service: psi 10 is triggered, settimer.
+07-09 21:15:02.451  2572  2584 D vendor.xiaomi.hardware.mimd2-service: psi partial stall call back reclaimed -1 delay tasks
+07-09 21:15:02.513 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:15:02.513 13197 14090 W lyra-conn-phys: PhysConnHandler::StartKeepAliveTimer:616 send ignore, screen is off, phys_conn_id=CB8A6FC8
+07-09 21:15:02.882   503   562 D ICT-CHD : MIS-PG-Tag_routing_RoutingSyncTask:RoutingSyncTask ContainerHashCode current value: 1600282584, previous value: 1600282584
+07-09 21:15:03.075  7527 17943 D JavaheapMonitor: Java heap used=4M max=256M, proc: com.miui.misightservice
+07-09 21:15:03.075  7527 17943 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:03.123 17080 17328 D JavaheapMonitor: Java heap used=41M max=512M, proc: com.miui.home
+07-09 21:15:03.124 17080 17328 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:03.652  4096 21358 I  CmdControl: [getCmdData:342][send] cmd :HeartBeat, seq: 104, length: 25
+07-09 21:15:03.678  4096 21358 I  CmdControl: [onRecvCmd:1232][DID8899:CMD_f965]CmdSource::onRecvCmd [recv seq]: 104, type: HeartBeat_Ack, size: 0
+07-09 21:15:03.696  2757  2930 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+07-09 21:15:03.698  2757  2930 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+07-09 21:15:03.698  2757  2930 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Writing IBS_WAKE_IND
+07-09 21:15:03.702  2757  9895 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+07-09 21:15:03.702  2757  9895 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Signal wack_cond_
+07-09 21:15:03.702  2757  2930 D vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Unblocked from waiting for FC, pthread_cond_timedwait ret = 0
+07-09 21:15:03.704  2757  9895 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+07-09 21:15:03.704  2757  9895 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+07-09 21:15:03.705  8388  9295 I bluetooth: system/bta/le_audio/client.cc:1786 IsInStreaming: audio_sender_state_: IDLE, audio_receiver_state_: IDLE
+07-09 21:15:03.708  8388  9978 V BluetoothAdapterService: energyInfoCallback() status = 0 txTime = 541 rxTime = 5853 idleTime = 296843 energyUsed = 7844636 ctrlState = 0x00001010 traffic = [UidTraffic{mAppUid=1002, mRxBytes=0, mTxBytes=0}, UidTraffic{mAppUid=1000, mRxBytes=82, mTxBytes=426}]
+07-09 21:15:03.709 10943 12577 D JavaheapMonitor: Java heap used=6M max=256M, proc: com.xiaomi.xmsf:kit7
+07-09 21:15:03.709 10943 12577 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:03.715  4680  5257 D BatteryStatsImpl: setBluetoothActivityInfoReport info.setIdleTimeMillis(): 620914201
+07-09 21:15:03.715  4680  5257 D BatteryStatsImpl: setBluetoothActivityInfoReport info.setRxTimeMillis(): 46437552
+07-09 21:15:03.715  4680  5257 D BatteryStatsImpl: setBluetoothActivityInfoReport info.setTxTimeMillis(): 4904906
+07-09 21:15:03.715  4680  5257 D BatteryStatsImpl: updateBluetoothStateLocked !mOnBatteryInternal || mIgnoreNextExternalStats return info: BluetoothActivityEnergyInfo{ mTimestamp=672395113 mBluetoothStackState=4112 mControllerTxTimeMs=4904906 mControllerRxTimeMs=46437552 mControllerIdleTimeMs=620914201 mControllerEnergyUsed=19000306948 mUidTraffic=[UidTraffic{mAppUid=1000, mRxBytes=209130, mTxBytes=4670547}, UidTraffic{mAppUid=1002, mRxBytes=5231, mTxBytes=123717}] }
+07-09 21:15:03.744  2757  9895 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+07-09 21:15:03.953  2757  9922 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceSleep: TX Awake, Sending SLEEP_IND
+07-09 21:15:03.953  2757  9922 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+07-09 21:15:04.017  4680  5294 D AurogonBandwidthController: skinTemperature:33.904
+07-09 21:15:04.048 10676 13556 D JavaheapMonitor: Java heap used=23M max=256M, proc: com.miui.securitycenter.remote
+07-09 21:15:04.048 10676 13556 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:04.107  2757  9305 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+07-09 21:15:04.189  4680  7927 D GreezeManager: freezeBinder pid=27461 block=true state=-11
+07-09 21:15:04.198  4680  7927 D GreezeManager: freezeBinder pid=9635 block=true state=-11
+07-09 21:15:04.207  2850  3145 D DisplayEffect: thermalTemperatureChange current state is not power on, skipping it
+07-09 21:15:04.208  4680  5294 D AurogonBandwidthController: skinTemperature:33.874
+07-09 21:15:04.208  4680  5294 D AurogonBandwidthController: skinTemperature:33.874
+07-09 21:15:04.209 16863 17004 I dist:vtcamera:PhoneTemperatureReader: onEvent: null
+07-09 21:15:04.209  4680  5294 D AurogonBandwidthController: skinTemperature:33.874
+07-09 21:15:04.209  2850  3299 D DisplayEffect: thermalTemperatureChange current state is not power on, skipping it
+07-09 21:15:04.210 16863 18098 I dist:vtcamera:PhoneTemperatureReader: read-temp:33874
+07-09 21:15:04.210 16863 18098 D dist:vtcamera:PhoneTemperatureNotifier: tempV=33874, highTemperature state=false
+07-09 21:15:04.214 20154 22806 D hyper_gallery_app: <rt-app-11-app_gallery::data_sync::utils::temperature_monitor:162>: current temp: 33874
+07-09 21:15:04.216  4680  7927 D GreezeManager: FZ uid = 10345 reason =check binder success !
+07-09 21:15:04.218  4680  7927 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' ACQ=-5s49ms (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: true, procState: 10, reason: greeze
+07-09 21:15:04.219  4680  7927 D ActionExecute: frozen uid = 10345 reason=check binder
+07-09 21:15:04.220  4680  7927 D ActionExecute: setPkgData uid = 10345 time=0
+07-09 21:15:04.220  4680  7927 D ExternalInterface: setUidState, uid = 10345 allow = false
+07-09 21:15:04.245 13697 14101 D JavaheapMonitor: Java heap used=16M max=256M, proc: com.miui.powerkeeper
+07-09 21:15:04.245 13697 14101 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:04.256  4680  9083 D GreezeManager: THAW uid = 10345 pid = [ 9635 24674 27461 27958 ]  reason : Check Binder caller : 1
+07-09 21:15:04.256  4680  9083 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' DISABLED (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: false, procState: 10, reason: greeze
+07-09 21:15:04.257  4680  9083 D ExternalInterface: setUidState, uid = 10345 allow = true
+07-09 21:15:04.259  4680  7927 D ActionExecute: setPkgData uid = 10345 time=3000
+07-09 21:15:04.259  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :true
+07-09 21:15:04.262  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :false
+07-09 21:15:04.546 27097 28429 D JavaheapMonitor: Java heap used=12M max=512M, proc: com.android.camera
+07-09 21:15:04.546 27097 28429 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:04.630  8123 10429 D JavaheapMonitor: Java heap used=61M max=512M, proc: com.xiaomi.market
+07-09 21:15:04.630  8123 10429 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:04.651 11821 19555 D JavaheapMonitor: Java heap used=3M max=256M, proc: com.lbe.security.miui
+07-09 21:15:04.651 11821 19555 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:04.659  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:15:04.681 11431 13194 D JavaheapMonitor: Java heap used=7M max=256M, proc: com.milink.service:iot
+07-09 21:15:04.681 11431 13194 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.060  8742  9286 D JavaheapMonitor: Java heap used=24M max=256M, proc: com.android.phone
+07-09 21:15:05.061  8742  9286 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.064  6779  7468 D JavaheapMonitor: Java heap used=3M max=256M, proc: com.xiaomi.finddevice
+07-09 21:15:05.064  6779  7468 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.308 11338 11439 D QLM-Service: check_headroom_zone: Timer EVT, Temp: 39932
+07-09 21:15:05.575 13911 21912 D JavaheapMonitor: Java heap used=8M max=256M, proc: com.miui.voicetrigger
+07-09 21:15:05.576 13911 21912 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.578 29044 29278 D JavaheapMonitor: Java heap used=16M max=256M, proc: com.miui.systemAdSolution
+07-09 21:15:05.578 29044 29278 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.664  8643 12485 D JavaheapMonitor: Java heap used=19M max=256M, proc: vendor.qti.frameworks.utils
+07-09 21:15:05.664  8643 12485 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.838  8609 12510 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.android.se
+07-09 21:15:05.838  8609 12510 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:05.848  7413  7413 I adbd    : in ShellService: export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' 'ReactNativeJS:V' '*:S'
+07-09 21:15:06.019  4680  5294 D AurogonBandwidthController: skinTemperature:33.874
+07-09 21:15:06.383  4680  9083 D PowerManagerService: [xiaomi_power]acquireWakeLockInternal: lock=37321807, flags=0x1, tag="NetworkStats", ws=null, uid=1000, pid=4680
+07-09 21:15:06.386  4680  7947 D HyperStabilitySdkService: checkDmabufStatus done, exceedLimitsList:[], totalDmabufSize:0
+07-09 21:15:06.407  4680  9083 D PowerManagerService: [xiaomi_power]releaseWakeLockInternal: lock=37321807 [NetworkStats], flags=0x0
+07-09 21:15:06.451  2572  2581 D vendor.xiaomi.hardware.mimd2-service: psi 10  is reloaded.
+07-09 21:15:06.665  9635  9948 W BpBinder: PerfMonitor binderTransact: time=252ms interface=android.net.INetworkStatsSession code=5
+07-09 21:15:06.814 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:15:06.979 13197 14090 I lyra-system: SystemEnvMonitorImpl::IsScreenOn:97 is_screen_on=0
+07-09 21:15:07.038  4680  8053 I NetworkBoostStatusManager: handle: 107
+07-09 21:15:07.537 11505 11942 D JavaheapMonitor: Java heap used=9M max=256M, proc: com.xiaomi.cameramind
+07-09 21:15:07.537 11505 11942 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:07.560  4680  7927 D GreezeManager: add uid = 10315 adj
+07-09 21:15:07.567  4680  7927 D GreezeManager: FZ uid = 10315 reason =new process success !
+07-09 21:15:07.573  4680  7927 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+07-09 21:15:07.577  4680  7927 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+07-09 21:15:07.577  4680  7927 D InetDiagMessage: Destroyed live tcp sockets for uids={10315} in 7ms
+07-09 21:15:07.577  4680  7927 D ActionExecute: frozen uid = 10315 reason=new process
+07-09 21:15:07.578  4680  7927 D ExternalInterface: setUidState, uid = 10315 allow = false
+07-09 21:15:07.661  4680  7853 I MiuiNetworkPolicy: bandwidth: 0 KB/s, Max bandwidth: 470 KB/s
+07-09 21:15:07.821 11403 20956 D JavaheapMonitor: Java heap used=8M max=256M, proc: com.xiaomi.xmsf
+07-09 21:15:07.822 11403 20956 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:08.025  4680  5294 D AurogonBandwidthController: skinTemperature:33.874
+07-09 21:15:08.083  3776  3776 I cnss-daemon: nl80211 response handler invoked
+07-09 21:15:08.083  3776  3776 I cnss-daemon: nl80211_response_handler: cmd 103, vendorID 4980, subcmd 226  received
+07-09 21:15:08.084  2798 31261 I WifiHAL : event received NL80211_CMD_VENDOR, vendor_id = 0x1374, subcmd = 0xe2
+07-09 21:15:08.515 13197 14493 I lyra-msg-act: ActuatorControl::ActuatorControlProcess:310 monitor queueMap :0
+07-09 21:15:08.653  4096 21358 I  CmdControl: [getCmdData:342][send] cmd :HeartBeat, seq: 105, length: 25
+07-09 21:15:08.733 10052 12494 D JavaheapMonitor: Java heap used=16M max=256M, proc: com.xiaomi.bluetooth
+07-09 21:15:08.733 10052 12494 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:08.766  4096 21358 I  CmdControl: [onRecvCmd:1232][DID8899:CMD_f965]CmdSource::onRecvCmd [recv seq]: 105, type: HeartBeat_Ack, size: 0
+07-09 21:15:08.902  4680  8279 I SSRU-CpuResourceTracker: MSG_CHECK_CPU_MONITOR_START
+07-09 21:15:08.902  4680  8279 D SSRU-CpuResourceTracker: [start]cycle:120s
+07-09 21:15:09.271  4680  7927 D GreezeManager: freezeBinder pid=27461 block=true state=-11
+07-09 21:15:09.281  4680  7927 D GreezeManager: freezeBinder pid=9635 block=true state=-11
+07-09 21:15:09.299  4680  7927 D GreezeManager: FZ uid = 10345 reason =check binder success !
+07-09 21:15:09.300  4680  7927 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' ACQ=-5s44ms (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: true, procState: 10, reason: greeze
+07-09 21:15:09.304  4680  7927 D ActionExecute: frozen uid = 10345 reason=check binder
+07-09 21:15:09.305  4680  7927 D ActionExecute: setPkgData uid = 10345 time=0
+07-09 21:15:09.305  4680  7927 D ExternalInterface: setUidState, uid = 10345 allow = false
+07-09 21:15:09.304 10751 22285 D JavaheapMonitor: Java heap used=15M max=256M, proc: com.xiaomi.metoknlp
+07-09 21:15:09.307 10751 22285 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+07-09 21:15:09.339  4680  9085 D GreezeManager: THAW uid = 10345 pid = [ 9635 24674 27461 27958 ]  reason : Check Binder caller : 1
+07-09 21:15:09.339  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :true
+07-09 21:15:09.339  4680  9085 I PowerManagerServiceImpl: Partial wakeLock:[PARTIAL_WAKE_LOCK                 'VFS:Maintenance' DISABLED (uid=10345 pid=27461 pkg=com.tencent.mm)], disabled: false, procState: 10, reason: greeze
+07-09 21:15:09.341  4680  9085 D ExternalInterface: setUidState, uid = 10345 allow = true
+07-09 21:15:09.343  4680  7927 D ActionExecute: setPkgData uid = 10345 time=3000
+07-09 21:15:09.345  4680  7924 D GreezeManager: iso uid:10345 p:{19758, 25112} :false
+07-09 21:15:09.479  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=0, pkgName='ROOT', usages=1.882, duringTime=1445910, details={glink-PMIC_RTR_SOCCP_APPS=0.058, kcompactd0=0.265, misight=0.124, mi_thermald=0.273, kswapd0=0.647}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.479  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1000, pkgName='pkg_1000', usages=10.757, duringTime=603023, details={com.miui.securitycenter.remote=0.132, com.miui.powerkeeper=0.141, system_server=9.658, com.xiaomi.mi_connect_service=0.141, surfaceflinger=0.365}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.479  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1001, pkgName='pkg_1001', usages=0.258, duringTime=241070, details={qms=0.024, ipacm=0.008, com.xiaomi.hypercomm=0.016, com.android.phone=0.182, shsusrd=0.024}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.479  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1002, pkgName='pkg_1002', usages=0.061, duringTime=241064, details={android.hardware.bluetooth@aidl-service-qti=0.033, com.xiaomi.bluetooth=0.004, com.android.bluetooth=0.024}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.479  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1010, pkgName='pkg_1010', usages=0.439, duringTime=120583, details={android.hardware.wifi-service=0.431, wpa_supplicant=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1013, pkgName='pkg_1013', usages=0.016, duringTime=120522, details={android.hardware.drm-service.widevine=0.008, mediaserver64=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1021, pkgName='pkg_1021', usages=0.008, duringTime=120511, details={lowi-server=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1041, pkgName='pkg_1041', usages=0.016, duringTime=120522, details={audioserver=0.016}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1046, pkgName='pkg_1046', usages=0.024, duringTime=120522, details={media.hwcodec=0.024}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1047, pkgName='pkg_1047', usages=0.049, duringTime=120519, details={vendor.qti.camera.provider-service_64=0.049}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1066, pkgName='pkg_1066', usages=0.033, duringTime=120522, details={statsd=0.033}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1069, pkgName='pkg_1069', usages=0.199, duringTime=120517, details={lmkd=0.199}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=1073, pkgName='pkg_1073', usages=0.099, duringTime=120514, details={com.android.networkstack.process=0.099}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.480  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=2000, pkgName='pkg_2000', usages=0.087, duringTime=241070, details={adbd=0.087}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=6110, pkgName='pkg_6110', usages=0.174, duringTime=120506, details={com.xiaomi.finddevice=0.174}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=6120, pkgName='pkg_6120', usages=0.033, duringTime=120555, details={com.xiaomi.cameramind=0.033}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=9999, pkgName='pkg_9999', usages=0.028, duringTime=1085382, details={vendor.qti.hardware.memtrack-service=0.024, rmt_storage=0.004}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10088, pkgName='com.miui.rom', usages=0.004, duringTime=241058, details={system=0.004}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10092, pkgName='com.android.providers.calendar', usages=0.099, duringTime=120565, details={com.android.providers.calendar=0.099}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10133, pkgName='com.xiaomi.aicr', usages=0.041, duringTime=120553, details={com.xiaomi.aicr_cognitionService=0.041}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10139, pkgName='com.android.quicksearchbox', usages=0.066, duringTime=120551, details={com.android.quicksearchbox=0.066}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10141, pkgName='com.miui.personalassistant', usages=0.012, duringTime=241064, details={com.miui.personalassistant=0.012}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.481  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10145, pkgName='com.xiaomi.metoknlp', usages=0.008, duringTime=120556, details={com.xiaomi.metoknlp=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10146, pkgName='com.miui.home', usages=0.049, duringTime=120568, details={com.miui.home=0.049}, state=0, stateUpdateTime={1=422787400}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10147, pkgName='com.android.mms', usages=0.024, duringTime=120557, details={com.android.mms_mms_service=0.024}, state=0, stateUpdateTime={1=415287973}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10150, pkgName='com.android.camera', usages=0.024, duringTime=120571, details={com.android.camera=0.024}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10151, pkgName='com.miui.analytics', usages=0.074, duringTime=120572, details={com.miui.analytics=0.074}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10155, pkgName='com.qti.phone', usages=0.008, duringTime=120517, details={com.qti.phone=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10164, pkgName='com.xiaomi.mis', usages=0.016, duringTime=120518, details={com.xiaomi.mis=0.016}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10166, pkgName='com.miui.hybrid', usages=0.011, duringTime=361782, details={com.miui.hybrid=0.011}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10175, pkgName='com.xiaomi.market', usages=0.041, duringTime=120512, details={com.xiaomi.market=0.041}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10176, pkgName='com.miui.systemAdSolution', usages=0.002, duringTime=361762, details={com.miui.systemAdSolution=0.002}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10177, pkgName='com.xiaomi.account', usages=0.003, duringTime=603057, details={com.xiaomi.account=0.003}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10181, pkgName='com.milink.service', usages=0.099, duringTime=844156, details={com.milink.service_audio=0.074, com.milink.service_subSystemHealth=0.001, com.xiaomi.vtcamera=0.016, com.milink.runtime=0.008}, state=0, stateUpdateTime={1=421383833}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10195, pkgName='com.google.android.webview', usages=0.006, duringTime=723634, details={com.google.android.webview_webview_service=0.006}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10196, pkgName='com.miui.miwallpaper', usages=0.004, duringTime=241070, details={com.miui.miwallpaper=0.004}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10198, pkgName='com.xiaomi.simactivate.service', usages=0.002, duringTime=361769, details={com.xiaomi.simactivate.service=0.002}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10200, pkgName='com.miui.voiceassist', usages=0.02, duringTime=241063, details={com.miui.voiceassist=0.016, com.miui.voiceassist_core=0.004}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.482  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10204, pkgName='com.miui.core', usages=0.001, duringTime=603048, details={com.miui.core=0.001}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10216, pkgName='com.lbe.security.miui', usages=0.008, duringTime=120555, details={com.lbe.security.miui=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10222, pkgName='com.miui.powerinsight', usages=0.082, duringTime=120573, details={com.miui.powerinsight=0.082}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10225, pkgName='com.android.systemui', usages=0.224, duringTime=120513, details={com.android.systemui=0.224}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10232, pkgName='com.qualcomm.location', usages=0.002, duringTime=361783, details={com.qualcomm.location=0.002}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10287, pkgName='com.android.deskclock', usages=0.008, duringTime=120575, details={com.android.deskclock=0.008}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10290, pkgName='com.miui.gallery', usages=0.132, duringTime=120576, details={com.miui.gallery=0.132}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10292, pkgName='com.miui.notes', usages=0.016, duringTime=120573, details={com.miui.notes=0.016, com.miui.notes_task=0.0}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10308, pkgName='com.mi.health', usages=0.02, duringTime=241070, details={com.mi.health=0.004, com.mi.health_device=0.016}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10315, pkgName='com.wushinative', usages=0.579, duringTime=1446278, details={com.wushinative=0.579}, state=1, stateUpdateTime={1=423192298}, restricter=1}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=10345, pkgName='com.tencent.mm', usages=1.238, duringTime=361768, details={com.tencent.mm_push=0.406, com.tencent.mm_xweb_privileged_process_0=0.008, com.tencent.mm_appbrand0=0.327, com.tencent.mm=0.497}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=99252, pkgName='pkg_99252', usages=0.016, duringTime=241088, details={com.google.android.webview_sandboxed_process0_org.chromium.content.app.SandboxedProcessService0_0=0.016}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.483  4680  8279 D SSRU-CpuResourceTracker: [deal]doCpuMonitor:AppCpuState{uid=99309, pkgName='pkg_99309', usages=0.013, duringTime=361768, details={com.tencent.mm_xweb_sandboxed_process_0_com.tencent.xweb.pinus.sdk.process.SandboxedProcessService=0.013}, state=0, stateUpdateTime={}, restricter=0}
+07-09 21:15:09.852  7413  7413 I adbd    : in ShellService: export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500'
