@@ -101,8 +101,7 @@ export async function getSSEExplanation(options: StreamOptions): Promise<void> {
     onDone?.();
   } catch (error: any) {
     if (error.name === 'AbortError' || error.code === 'ERR_CANCELED') {
-      console.log('[AI] 请求已取消');
-      return;
+      return; // 用户主动取消，无需报错
     }
     console.error('[AI] 请求失败:', error.message || error);
     onError?.(error.message || 'AI服务暂时不可用');
@@ -114,6 +113,9 @@ export async function getSSEExplanation(options: StreamOptions): Promise<void> {
  * 缓存命中时可直接返回，避免重新走SSE流式生成
  */
 export async function checkAICacheExists(questionId: string): Promise<boolean> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
+
   try {
     const token = await AsyncStorage.getItem('access_token');
     const url = `${ApiEndpoints.base}${ApiEndpoints.ai.checkCache}?questionId=${encodeURIComponent(questionId)}`;
@@ -122,15 +124,17 @@ export async function checkAICacheExists(questionId: string): Promise<boolean> {
       headers: {
         Authorization: token ? `Bearer ${token}` : '',
       },
-      // 3秒超时：缓存检查应是毫秒级响应
-      signal: AbortSignal.timeout(3000),
+      signal: controller.signal,
     });
+
     if (!response.ok) return false;
     const data = await response.json();
     return data?.cached === true || data?.data?.cached === true;
   } catch {
     // 网络异常/超时：保守处理，返回false走实时生成
     return false;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

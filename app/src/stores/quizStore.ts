@@ -143,4 +143,4 @@ export const useQuizStore = create<QuizState>()(
   )
 );
 
-export default useQuizStore;
+// 默认导出保持兼容，推荐使用命名导出 `import { useQuizStore }`

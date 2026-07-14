@@ -15,11 +15,11 @@
  * - useAuth (authStore)      — 获取 userId
  */
 import { useState, useCallback, useRef, useEffect } from 'react';
-import useQuizStore from '../stores/quizStore';
+import { useQuizStore } from '../stores/quizStore';
 import { useAuthStore } from '../stores/authStore';
 import { quizService } from '../services/quizService';
 import { storage } from '../utils/storage';
-import type { Question } from '../types/quiz.types';
+import type { Question, QuizResult } from '../types/quiz.types';
 import type { SubmitAnswerResult } from '../services/quizService';
 
 /** 答题来源类型 */

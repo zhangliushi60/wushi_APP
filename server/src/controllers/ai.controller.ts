@@ -1,7 +1,38 @@
 import { Request, Response } from 'express';
 import AIService from '../services/ai.service.js';
+import aiCache from '../ai/cache.js';
 
 export class AIController {
+  /**
+   * GET /api/ai/cache?questionId=xxx - 检查AI解析缓存
+   * 
+   * 前端在显示"AI深度解析"Tab前调用此接口，
+   * 判断是否需要走SSE流式生成，还是可以直接从缓存读取。
+   * 
+   * 必须鉴权（authMiddleware 统一保护），但对会员不做要求（免费用户也可查看缓存状态）。
+   */
+  checkCache = async (req: Request, res: Response) => {
+    const questionId = req.query.questionId as string | undefined;
+    if (!questionId) {
+      res.status(400).json({ code: 400, message: '缺少questionId参数' });
+      return;
+    }
+
+    try {
+      const cached = await aiCache.get(questionId);
+      res.json({
+        code: 200,
+        data: {
+          cached: cached !== null,
+          model: cached?.model ?? null,
+        },
+      });
+    } catch (error) {
+      // 缓存查询失败不阻塞业务 → 前端降级走实时生成
+      res.json({ code: 200, data: { cached: false, model: null } });
+    }
+  };
+
   /**
    * POST /api/ai/explain - AI深度解析（SSE流式输出）
    * 
@@ -51,10 +82,11 @@ export class AIController {
           res.write(`data: ${JSON.stringify({ content: chunk.content, model: chunk.model })}\n\n`);
         }
       });
-    } catch (error: any) {
-      console.error('AI解析失败:', error);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'AI服务暂时不可用';
+      console.error('AI解析失败:', msg);
       // SSE错误事件
-      res.write(`event: error\ndata: ${JSON.stringify({ error: error.message || 'AI服务暂时不可用' })}\n\n`);
+      res.write(`event: error\ndata: ${JSON.stringify({ error: msg })}\n\n`);
       res.end();
     }
   };

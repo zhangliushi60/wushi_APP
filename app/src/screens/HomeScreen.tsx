@@ -12,6 +12,9 @@ import {
   ScrollView, RefreshControl, Alert,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { StackNavigationProp } from '@react-navigation/stack';
+
+import type { RootStackParamList } from '../navigation/navigationTypes';
 
 import { theme } from '../constants/theme';
 import { Card } from '../components/Card';
@@ -25,7 +28,7 @@ import { useAuthStore } from '../stores/authStore';
 import { usePlanStore } from '../stores/planStore';
 
 export const HomeScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const user = useAuthStore((s) => s.user);
   const loadTodayPlan = usePlanStore((s) => s.loadTodayPlan);
 
