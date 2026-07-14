@@ -9,6 +9,7 @@
     "tsc": "tsc --noEmit",
     "lint": "eslint . --ext .ts,.tsx",
     "clean": "cd android && ./gradlew clean && cd ..",
+    "clean:ios": "cd ios && xcodebuild clean && cd ..",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
