@@ -34,11 +34,17 @@ backups/
 # 构建产物
 app/android/app/build/
 app/android/.gradle/
+app/android/build/
 app/ios/build/
 app/ios/Pods/
 *.apk
 *.ipa
 *.jsbundle
+
+# 测试输出临时文件
+vitest_out.*
+# 临时测试 bundle
+app/.test-bundle.js
 
 # 临时文件
 temp-native/

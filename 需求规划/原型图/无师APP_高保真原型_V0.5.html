@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无师APP - 高保真原型 V0.5</title>
+<style>
+:root {
+  /* === 腾讯系品牌色 === */
+  --wechat-green: #07C160;
+  --wechat-green-dark: #06AD56;
+  --wechat-green-light: #E8F8EE;
+  --tencent-blue: #006EFF;
+  --tencent-blue-dark: #0052CC;
+  --tencent-blue-light: #E6F0FF;
+  --qq-blue: #12B7F5;
+
+  /* 语义色 - 腾讯文档风格 */
+  --success: #07C160;
+  --success-light: #E8F8EE;
+  --warning: #FA9D3B;
+  --warning-light: #FFF5EB;
+  --error: #FA5151;
+  --error-light: #FDEDED;
+
+  /* 中性色 - 微信风格克制体系 */
+  --text-0: #191919;
+  --text-1: #353535;
+  --text-2: #888888;
+  --text-3: #B2B2B2;
+  --text-4: #D9D9D9;
+  --bg: #F7F7F7;
+  --bg-card: #FFFFFF;
+  --bg-press: #E6E6E6;
+  --border: #E6E6E6;
+  --border-light: #F0F0F0;
+  --separator: #F0F0F0;
+
+  /* 圆角 - 微信圆角体系 */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  /* 阴影 - 极简克制 */
+  --shadow-xs: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+
+  --safe-top: 44px;
+  --safe-bottom: 34px;
+  --tab-h: 50px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #E6E6E6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.prototype-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 860px;
+}
+
+@media (max-width: 860px) {
+  .prototype-grid { grid-template-columns: 1fr; }
+}
+
+.phone {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 0 0 6px #3a3a3a,
+    0 0 0 8px #1a1a1a,
+    0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 灵动岛 */
+.island {
+  position: absolute;
+  top: 10px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 32px;
+  background: #000; border-radius: 18px;
+  z-index: 100;
+}
+
+.status-bar {
+  height: 50px; padding: 14px 26px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 600; color: var(--text-0);
+  flex-shrink: 0;
+}
+.status-icons { font-size: 12px; color: var(--text-2); }
+
+.scroll {
+  flex:1; overflow-y:auto;
+  padding: 0 16px 16px;
+  padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
+}
+.scroll::-webkit-scrollbar { width:0; }
+
+/* TabBar - 微信风格 */
+.tab-bar {
+  position: absolute; bottom:0; left:0; right:0;
+  height: calc(var(--tab-h) + var(--safe-bottom) - 8px);
+  padding-bottom: calc(var(--safe-bottom) - 8px);
+  background: #FFF;
+  border-top: 0.5px solid var(--separator);
+  display: flex; align-items: center; justify-content: space-around;
+  z-index: 10;
+}
+.tab-item {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:4px 0; cursor:pointer; color:var(--text-3);
+  font-size:10px; font-weight:500; transition:color 0.15s;
+}
+.tab-item.active { color: var(--wechat-green); }
+.tab-item .icon { font-size: 22px; line-height: 1; }
+
+/* === 通用组件 === */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  padding:10px 20px; border-radius:var(--r-sm); font-size:14px; font-weight:500;
+  border:none; cursor:pointer; transition:all 0.15s;
+  letter-spacing: 0.02em;
+}
+.btn:active { opacity: 0.8; transform: scale(0.97); }
+.btn-primary {
+  background: var(--wechat-green); color: #FFF;
+}
+.btn-primary.blue { background: var(--tencent-blue); }
+.btn-outline {
+  background: #FFF; border: 1px solid var(--border); color: var(--text-1);
+}
+.btn-ghost {
+  background: var(--wechat-green-light); color: var(--wechat-green-dark);
+}
+.btn-sm { padding:6px 14px; font-size:13px; border-radius:var(--r-xs); }
+.btn-xs { padding:4px 10px; font-size:12px; border-radius:var(--r-xs); }
+.btn-block { display:flex; width:100%; }
+
+.badge {
+  display:inline-flex; align-items:center; gap:3px;
+  padding:2px 8px; border-radius:4px; font-size:11px; font-weight:500;
+}
+.badge-vip { background: #FFF7E6; color: #D46B08; }
+.badge-trial { background: #FDEDED; color: #CF1322; }
+.badge-ai { background: #E6F0FF; color: var(--tencent-blue); font-size:10px; }
+
+.tag {
+  display:inline-flex; align-items:center; padding:2px 8px;
+  border-radius:var(--r-xs); font-size:11px; font-weight:500;
+  background: #F5F5F5; color: var(--text-2);
+}
+.tag-hit { background: var(--success-light); color: #135200; }
+.tag-partial { background: var(--warning-light); color: #AD4E00; }
+.tag-miss { background: var(--error-light); color: #A8071A; }
+
+.progress {
+  height:4px; background: #F0F0F0; border-radius:2px; overflow:hidden;
+}
+.progress-fill {
+  height:100%; border-radius:2px; background: var(--wechat-green);
+  transition: width 0.5s ease;
+}
+.progress-fill.warn { background: var(--warning); }
+.progress-fill.blue { background: var(--tencent-blue); }
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--r-sm);
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Section */
+.sec-title {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 12px; padding: 0 2px;
+}
+.sec-title h3 { font-size:15px; font-weight:600; color: var(--text-0); }
+.sec-title .more { font-size:13px; color: var(--text-3); cursor:pointer; }
+
+.divider { height:0.5px; background:var(--separator); margin:16px 0; }
+
+/* ============ PAGE 1: 首页 ============ */
+.home-header {
+  padding: 8px 16px 12px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.home-user { display:flex; align-items:center; gap:10px; }
+.avatar {
+  width:40px; height:40px; border-radius:var(--r-sm);
+  background: var(--wechat-green);
+  display:flex; align-items:center; justify-content:center;
+  color:#FFF; font-size:17px; font-weight:600;
+}
+.user-text { display:flex; flex-direction:column; }
+.user-name { font-size:16px; font-weight:600; color:var(--text-0); }
+.user-sub { font-size:12px; color:var(--text-3); }
+.user-sub b { color: var(--wechat-green); font-weight:600; }
+.home-actions { display:flex; align-items:center; gap:12px; }
+.icon-btn {
+  position:relative; width:36px; height:36px; border-radius:50%;
+  background:#F5F5F5; display:flex; align-items:center;
+  justify-content:center; font-size:17px; cursor:pointer;
+}
+.icon-btn .dot {
+  position:absolute; top:6px; right:6px;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--error); border:2px solid #F5F5F5;
+}
+
+/* 统计卡 */
+.stat-card {
+  background: #FFF;
+  border-radius: var(--r-sm);
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+.stat-top {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 14px;
+}
+.stat-greet { font-size:13px; color:var(--text-2); }
+.stat-greet b { color:var(--text-0); font-weight:600; font-size:15px; }
+.stat-streak {
+  display:flex; align-items:center; gap:3px;
+  padding:4px 12px; border-radius:16px;
+  background: #FFF7E6; font-size:12px; font-weight:600; color:#D46B08;
+}
+.stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.stat-item { text-align:center; }
+.stat-val {
+  font-size:22px; font-weight:700; color:var(--text-0);
+  line-height:1.2;
+}
+.stat-val.green { color: var(--wechat-green); }
+.stat-label { font-size:11px; color:var(--text-3); margin-top:2px; }
+
+/* 三科大卡 */
+.subject-card {
+  background: #FFF;
+  border-radius: var(--r-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.subject-card:active { background: #F5F5F5; }
+.subj-top {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 12px;
+}
+.subj-title { display:flex; align-items:center; gap:8px; }
+.subj-icon {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.subj-icon.know { background: var(--wechat-green-light); }
+.subj-icon.case { background: #FFF7E6; }
+.subj-icon.essay { background: var(--tencent-blue-light); }
+.subj-name { font-size:15px; font-weight:600; color:var(--text-0); }
+.subj-tag { font-size:12px; color:var(--text-3); }
+.subj-body { display:flex; align-items:center; gap:14px; }
+.subj-stats { flex:1; display:flex; flex-direction:column; gap:8px; }
+.subj-row {
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:13px; color:var(--text-2);
+}
+.subj-row .val { font-weight:600; color:var(--text-0); }
+
+.vip-lock {
+  position:absolute; top:14px; right:14px;
+  font-size:11px; font-weight:500; color:#D46B08;
+  background:#FFF7E6; padding:2px 8px; border-radius:4px;
+}
+
+/* 每日一练 */
+.daily-card {
+  background: #FFF; border-radius: var(--r-sm);
+  padding: 16px; display:flex; align-items:center;
+  justify-content:space-between; margin-bottom:8px;
+  box-shadow: var(--shadow-xs);
+  border: 0.5px solid var(--border);
+}
+.daily-left { display:flex; align-items:center; gap:10px; }
+.daily-emoji {
+  width:40px; height:40px; border-radius:var(--r-sm);
+  background: #FFF7E6; display:flex; align-items:center;
+  justify-content:center; font-size:20px;
+}
+.daily-text { display:flex; flex-direction:column; }
+.daily-title { font-size:14px; font-weight:600; color:var(--text-0); }
+.daily-sub { font-size:12px; color:var(--text-3); }
+.daily-badge {
+  padding:6px 14px; border-radius:16px;
+  background: var(--wechat-green); color:#FFF;
+  font-size:12px; font-weight:600;
+}
+
+/* ============ PAGE 2: 刷题页 ============ */
+.quiz-topbar {
+  height:48px; padding:0 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0; border-bottom:0.5px solid var(--separator);
+  background:#FFF;
+}
+.quiz-back { font-size:14px; color:var(--text-2); cursor:pointer; }
+.quiz-meta { display:flex; align-items:center; gap:6px; }
+.quiz-num { font-size:15px; font-weight:700; color:var(--text-0); }
+.quiz-total { font-size:13px; color:var(--text-3); }
+.quiz-timer {
+  font-size:12px; color:var(--text-2); padding:3px 8px;
+  background:#F5F5F5; border-radius:12px;
+}
+.quiz-actions { display:flex; gap:14px; font-size:17px; color:var(--text-3); cursor:pointer; }
+
+.question-card {
+  background:#FFF; border-radius:var(--r-sm);
+  padding:20px; margin-bottom:12px; box-shadow:var(--shadow-xs);
+}
+.q-tags { display:flex; gap:6px; margin-bottom:12px; }
+.q-text {
+  font-size:15px; line-height:1.6; color:var(--text-0);
+  font-weight:500;
+}
+
+.options { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+.opt {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 16px; border:1px solid var(--border);
+  border-radius:var(--r-sm); cursor:pointer;
+  transition:all 0.15s; background:#FFF;
+}
+.opt:active { background: #F5F5F5; }
+.opt.selected { border-color: var(--wechat-green); background: var(--wechat-green-light); }
+.opt.correct { border-color: var(--success); background: var(--success-light); }
+.opt.wrong { border-color: var(--error); background: var(--error-light); }
+.opt-letter {
+  width:30px; height:30px; border-radius:50%;
+  background:#F5F5F5; display:flex; align-items:center;
+  justify-content:center; font-weight:600; font-size:13px;
+  color:var(--text-2); flex-shrink:0; transition:all 0.15s;
+}
+.opt.selected .opt-letter { background:var(--wechat-green); color:#FFF; }
+.opt.correct .opt-letter { background:var(--success); color:#FFF; }
+.opt.wrong .opt-letter { background:var(--error); color:#FFF; }
+.opt-text { font-size:14px; color:var(--text-1); flex:1; line-height:1.5; }
+
+.feedback {
+  display:flex; align-items:center; gap:8px;
+  padding:12px 16px; border-radius:var(--r-sm); margin-bottom:10px;
+  font-size:13px; font-weight:500;
+}
+.feedback.correct { background:var(--success-light); color:#135200; }
+.feedback.wrong { background:var(--error-light); color:#A8071A; }
+
+.explain-card {
+  background:#FFF; border-radius:var(--r-sm);
+  padding:16px; margin-bottom:10px; box-shadow:var(--shadow-xs);
+  position:relative;
+}
+.explain-tabs {
+  display:flex; gap:0; background:#F5F5F5; border-radius:var(--r-xs);
+  padding:2px; margin-bottom:12px; width:fit-content;
+}
+.explain-tab {
+  padding:6px 14px; border-radius:var(--r-xs); font-size:12px; font-weight:500;
+  cursor:pointer; color:var(--text-3); transition:all 0.15s;
+}
+.explain-tab.active { background:#FFF; color:var(--text-0); box-shadow:var(--shadow-xs); }
+.explain-body { font-size:13px; line-height:1.65; color:var(--text-2); }
+.explain-body strong { color:var(--text-0); }
+.explain-tags { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+
+.ai-mask {
+  position:relative;
+}
+.ai-mask::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:70px; background:linear-gradient(transparent, #FFF 70%);
+  pointer-events:none; border-radius:0 0 var(--r-sm) var(--r-sm);
+}
+.ai-unlock {
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  padding:8px; font-size:12px; font-weight:500; color:var(--tencent-blue);
+  cursor:pointer; position:relative; z-index:1;
+}
+
+.answer-grid {
+  display:grid; grid-template-columns:repeat(6,1fr); gap:8px;
+  margin-top:12px;
+}
+.ans-num {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:600; cursor:pointer;
+}
+.ans-num.done { background:var(--wechat-green); color:#FFF; }
+.ans-num.cur { background:#FFF; color:var(--wechat-green); border:1.5px solid var(--wechat-green); }
+.ans-num.empty { background:#F5F5F5; color:var(--text-4); }
+.ans-num.err { background:var(--error); color:#FFF; }
+.ans-num.ok { background:var(--success); color:#FFF; }
+
+.quiz-bottom { display:flex; gap:8px; margin-top:8px; }
+.quiz-bottom .btn { flex:1; }
+
+/* ============ PAGE 3: 案例评估 ============ */
+.page-bar {
+  height:48px; padding:0 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0; border-bottom:0.5px solid var(--separator);
+  background:#FFF;
+}
+.page-bar .back { font-size:14px; color:var(--text-2); cursor:pointer; }
+.page-bar .title { font-size:16px; font-weight:600; color:var(--text-0); }
+.page-bar .act { font-size:13px; color:var(--tencent-blue); cursor:pointer; }
+
+.scoring-table { margin-bottom:10px; }
+.scoring-row {
+  display:flex; align-items:center; padding:12px 0;
+  border-bottom:0.5px solid var(--separator); gap:8px; font-size:13px;
+}
+.scoring-row .p-name { flex:1; font-weight:500; color:var(--text-0); }
+.scoring-row .p-score { width:32px; text-align:center; font-weight:600; color:var(--text-2); }
+.scoring-row .p-status { width:72px; text-align:center; }
+
+.collapse-item {
+  background:#FFF; border-radius:var(--r-sm);
+  margin-bottom:8px; overflow:hidden; box-shadow:var(--shadow-xs);
+}
+.collapse-head {
+  padding:14px 16px; display:flex; align-items:center;
+  justify-content:space-between; cursor:pointer;
+  font-size:13px; font-weight:500; color:var(--text-0);
+}
+.collapse-body { padding:0 16px 16px; display:none; }
+.collapse-item.open .collapse-body { display:block; }
+
+.compare-tabs {
+  display:flex; gap:0; background:#F5F5F5; border-radius:var(--r-xs);
+  padding:2px; margin-bottom:10px;
+}
+.compare-tab {
+  flex:1; text-align:center; padding:7px; border-radius:var(--r-xs);
+  font-size:12px; font-weight:500; cursor:pointer; color:var(--text-3);
+  transition:all 0.15s;
+}
+.compare-tab.active { background:#FFF; color:var(--text-0); box-shadow:var(--shadow-xs); }
+
+.hl-del { background:#FDEDED; text-decoration:line-through; padding:0 1px; }
+.hl-add { background:#E8F8EE; padding:0 1px; }
+
+.bottom-actions { display:flex; gap:8px; margin-top:10px; }
+.bottom-actions .btn { flex:1; }
+
+/* ============ 共享：评分卡 + 维度进度条（案例页 + 论文页） ============ */
+.score-hero {
+  text-align:center; padding:22px 16px;
+  background:#FFF; border-radius:var(--r-sm);
+  margin-bottom:12px; box-shadow:var(--shadow-xs);
+}
+.score-big {
+  font-size:56px; font-weight:700; line-height:1;
+  color: var(--wechat-green);
+}
+.score-big.blue { color: var(--tencent-blue); }
+.score-of { font-size:20px; color:var(--text-3); font-weight:400; }
+.score-pass {
+  display:inline-flex; align-items:center; gap:3px;
+  padding:4px 14px; border-radius:14px;
+  font-size:12px; font-weight:600; margin-top:8px;
+}
+.score-pass.good { background:var(--success-light); color:#135200; }
+
+.dim-bars { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.dim-row {
+  display:flex; align-items:center; gap:8px; font-size:11px;
+}
+.dim-name { width:64px; text-align:right; color:var(--text-2); font-weight:500; }
+.dim-bar-wrap { flex:1; height:6px; background:#F0F0F0; border-radius:3px; overflow:hidden; }
+.dim-bar-fill { height:100%; border-radius:3px; transition: width 0.6s ease; }
+.dim-val { min-width:44px; font-weight:600; color:var(--text-0); text-align:right; font-size:12px; }
+
+/* ============ PAGE 4: 论文批改 ============ */
+/* 论文页已统一使用通用 .card + .score-hero + .dim-bars 组件，无需独立样式 */
+
+.page-label {
+  position:absolute; top:-28px; left:8px;
+  font-size:11px; font-weight:600; color:var(--text-3);
+  letter-spacing:0.04em; text-transform:uppercase;
+}
+
+.ai-inline {
+  display:inline-flex; align-items:center; gap:2px;
+  padding:1px 6px; border-radius:3px; font-size:10px; font-weight:500;
+  background:#E6F0FF; color:var(--tencent-blue); margin-left:4px;
+  vertical-align:middle;
+}
+
+/* skeleton */
+.skeleton {
+  background:linear-gradient(90deg,#F0F0F0 25%,#F5F5F5 50%,#F0F0F0 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:4px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+</style>
+</head>
+<body>
+
+<div class="prototype-grid">
+
+<!-- ==================== PAGE 1: 首页 ==================== -->
+<div class="phone">
+  <div class="page-label">PAGE 1 — 首页</div>
+  <div class="island"></div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span class="status-icons">5G · 91%</span>
+  </div>
+
+  <div class="home-header">
+    <div class="home-user">
+      <div class="avatar">李</div>
+      <div class="user-text">
+        <div class="user-name">李明</div>
+        <div class="user-sub">已坚持 <b>12</b> 天 · 今天也要加油</div>
+      </div>
+    </div>
+    <div class="home-actions">
+      <div class="icon-btn">🔔<span class="dot"></span></div>
+      <span class="badge badge-trial">试用剩2天</span>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <!-- 学习统计 -->
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-greet">下午好 <b>继续冲刺高项</b></span>
+        <span class="stat-streak">🔥 连续5天</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-val">45<span style="font-size:13px;font-weight:400;color:var(--text-3)">min</span></div>
+          <div class="stat-label">今日学习</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">32</div>
+          <div class="stat-label">今日答题</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val green">78%</div>
+          <div class="stat-label">正确率</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">5<span style="font-size:13px;font-weight:400;color:var(--text-3)">/7</span></div>
+          <div class="stat-label">本周打卡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <h3>今日学习</h3>
+      <span class="more">查看全部 →</span>
+    </div>
+
+    <!-- 综合知识 -->
+    <div class="subject-card">
+      <div class="subj-top">
+        <div class="subj-title">
+          <div class="subj-icon know">📚</div>
+          <span class="subj-name">综合知识</span>
+        </div>
+        <span class="tag">十大知识领域</span>
+      </div>
+      <div class="subj-body">
+        <div class="subj-stats">
+          <div class="subj-row"><span>已刷 / 总题</span><span class="val">186 / 400</span></div>
+          <div class="progress"><div class="progress-fill" style="width:46%"></div></div>
+          <div class="subj-row"><span>正确率</span><span class="val" style="color:var(--success)">78%</span></div>
+        </div>
+        <button class="btn btn-primary btn-sm">继续练习</button>
+      </div>
+    </div>
+
+    <!-- 案例分析 -->
+    <div class="subject-card">
+      <div class="vip-lock">会员专享</div>
+      <div class="subj-top">
+        <div class="subj-title">
+          <div class="subj-icon case">📝</div>
+          <span class="subj-name">案例分析</span>
+        </div>
+        <span class="tag">简答 · 计算</span>
+      </div>
+      <div class="subj-body">
+        <div class="subj-stats">
+          <div class="subj-row"><span>已完成</span><span class="val">3 题</span></div>
+          <div class="subj-row"><span>最近得分</span><span class="val" style="color:var(--warning)">14/25</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm">预览体验</button>
+      </div>
+    </div>
+
+    <!-- 论文 -->
+    <div class="subject-card">
+      <div class="vip-lock">会员专享</div>
+      <div class="subj-top">
+        <div class="subj-title">
+          <div class="subj-icon essay">✍️</div>
+          <span class="subj-name">论文</span>
+        </div>
+        <span class="tag">2500-3500字</span>
+      </div>
+      <div class="subj-body">
+        <div class="subj-stats">
+          <div class="subj-row"><span>已批改</span><span class="val">1 篇</span></div>
+          <div class="subj-row"><span>最近得分</span><span class="val" style="color:var(--tencent-blue)">52/75</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm">预览体验</button>
+      </div>
+    </div>
+
+    <!-- 每日一练 -->
+    <div class="daily-card">
+      <div class="daily-left">
+        <div class="daily-emoji">📅</div>
+        <div class="daily-text">
+          <div class="daily-title">今日已完成</div>
+          <div class="daily-sub">10题全对 · 正确率100%</div>
+        </div>
+      </div>
+      <div class="daily-badge">已打卡 ✓</div>
+    </div>
+    <div style="height:4px"></div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab-item active"><span class="icon">💬</span>首页</div>
+    <div class="tab-item"><span class="icon">📖</span>题库</div>
+    <div class="tab-item"><span class="icon">👤</span>我的</div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: 刷题页 ==================== -->
+<div class="phone">
+  <div class="page-label">PAGE 2 — 综合知识刷题</div>
+  <div class="island"></div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span class="status-icons">5G · 91%</span>
+  </div>
+
+  <div class="quiz-topbar">
+    <span class="quiz-back">← 退出</span>
+    <div class="quiz-meta">
+      <span class="quiz-num">5</span><span class="quiz-total">/30</span>
+    </div>
+    <span class="quiz-timer">⏱ 02:15</span>
+    <div class="quiz-actions"><span>☆</span><span>⊞</span></div>
+  </div>
+
+  <div class="scroll">
+    <div class="question-card">
+      <div class="q-tags">
+        <span class="tag">单选题</span><span class="tag">范围管理</span><span class="tag">★★★</span>
+      </div>
+      <div class="q-text">5. 在项目范围管理中，以下哪项是确认范围（Validate Scope）过程的主要输出？</div>
+    </div>
+
+    <div class="options">
+      <div class="opt selected">
+        <div class="opt-letter">A</div><div class="opt-text">工作绩效信息</div>
+      </div>
+      <div class="opt correct">
+        <div class="opt-letter">B</div><div class="opt-text">验收的可交付成果 ✓</div>
+      </div>
+      <div class="opt">
+        <div class="opt-letter">C</div><div class="opt-text">项目范围说明书</div>
+      </div>
+      <div class="opt">
+        <div class="opt-letter">D</div><div class="opt-text">需求跟踪矩阵</div>
+      </div>
+    </div>
+
+    <div class="feedback wrong">✗ 回答错误 — 正确答案是 B</div>
+
+    <div class="explain-card">
+      <div class="explain-tabs">
+        <span class="explain-tab active">基础解析</span>
+        <span class="explain-tab">AI深度解析</span>
+      </div>
+      <div class="explain-body">
+        <p><strong>正确答案：B</strong><br>确认范围（Validate Scope）是正式验收已完成的项目可交付成果的过程。主要输出是<strong>验收的可交付成果</strong>。</p>
+        <p style="margin-top:8px">A → 监控项目工作的输出 &nbsp; C → 定义范围的输出 &nbsp; D → 收集需求的输出</p>
+      </div>
+      <div class="explain-tags">
+        <span class="tag">范围管理</span><span class="tag">ITTO</span><span class="tag">确认范围</span>
+      </div>
+    </div>
+
+    <div class="explain-card ai-mask">
+      <div style="font-weight:600;font-size:14px;margin-bottom:10px;color:var(--text-0)">🤖 AI深度解析 <span class="badge badge-ai">AI</span></div>
+      <div class="explain-body">
+        <p><strong>错误归因：</strong>你可能混淆了"确认范围"与"控制范围"。确认范围关注<strong>验收</strong>，控制范围关注<strong>变更</strong>。</p>
+        <p style="margin-top:8px"><strong>ITTO映射：</strong>确认范围 → 输入(核实的可交付成果) → 工具(检查) → 输出(验收的可交付成果)</p>
+        <p style="margin-top:8px"><strong>考点频率：</strong>近3年出现8次，高频考点。</p>
+      </div>
+      <div class="ai-unlock">🔓 解锁完整AI解析 ¥49/月</div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600;font-size:13px;margin-bottom:10px">📋 答题卡</div>
+      <div class="answer-grid">
+        <span class="ans-num ok">1</span><span class="ans-num ok">2</span>
+        <span class="ans-num err">3</span><span class="ans-num done">4</span>
+        <span class="ans-num cur">5</span><span class="ans-num empty">6</span>
+        <span class="ans-num empty">7</span><span class="ans-num empty">8</span>
+        <span class="ans-num empty">9</span><span class="ans-num empty">10</span>
+        <span class="ans-num empty">11</span><span class="ans-num empty">12</span>
+        <span class="ans-num empty">13</span><span class="ans-num empty">14</span>
+        <span class="ans-num empty">15</span><span class="ans-num empty">16</span>
+        <span class="ans-num empty">17</span><span class="ans-num empty">18</span>
+      </div>
+    </div>
+
+    <div class="quiz-bottom">
+      <button class="btn btn-outline">上一题</button>
+      <button class="btn btn-ghost">AI追问</button>
+      <button class="btn btn-primary blue">下一题 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: 案例评估 ==================== -->
+<div class="phone">
+  <div class="page-label">PAGE 3 — 案例AI评估</div>
+  <div class="island"></div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span class="status-icons">5G · 91%</span>
+  </div>
+
+  <div class="page-bar">
+    <span class="back">← 返回</span>
+    <span class="title">AI评估结果</span>
+    <span class="act">重新评估</span>
+  </div>
+
+  <div class="scroll">
+    <div class="score-hero">
+      <div class="score-big">18<span class="score-of">/25</span></div>
+      <div class="score-pass good">✅ 预估合格（≥45分线）</div>
+      <div class="dim-bars">
+        <div class="dim-row">
+          <span class="dim-name">采分点覆盖</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:72%;background:var(--wechat-green)"></div></div>
+          <span class="dim-val">72%</span>
+        </div>
+        <div class="dim-row">
+          <span class="dim-name">逻辑性</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:80%;background:var(--warning)"></div></div>
+          <span class="dim-val">80%</span>
+        </div>
+        <div class="dim-row">
+          <span class="dim-name">完整性</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:65%;background:var(--tencent-blue)"></div></div>
+          <span class="dim-val">65%</span>
+        </div>
+        <div class="dim-row">
+          <span class="dim-name">专业性</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:85%;background:var(--success)"></div></div>
+          <span class="dim-val">85%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:12px">🎯 采分点匹配表</h4>
+      <div class="scoring-table">
+        <div class="scoring-row" style="font-size:11px;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border)">
+          <span class="p-name">采分点</span><span class="p-score">分值</span><span class="p-status">匹配</span>
+        </div>
+        <div class="scoring-row"><span class="p-name">识别需求变更问题</span><span class="p-score">5分</span><span class="p-status"><span class="tag tag-hit">✓ 命中</span></span></div>
+        <div class="scoring-row"><span class="p-name">分析变更对项目影响</span><span class="p-score">5分</span><span class="p-status"><span class="tag tag-partial">△ 部分</span></span></div>
+        <div class="scoring-row"><span class="p-name">提出变更管理方案</span><span class="p-score">5分</span><span class="p-status"><span class="tag tag-miss">✗ 遗漏</span></span></div>
+        <div class="scoring-row"><span class="p-name">变更控制流程(CCB)</span><span class="p-score">5分</span><span class="p-status"><span class="tag tag-hit">✓ 命中</span></span></div>
+        <div class="scoring-row"><span class="p-name">沟通与干系人管理</span><span class="p-score">5分</span><span class="p-status"><span class="tag tag-partial">△ 部分</span></span></div>
+      </div>
+    </div>
+
+    <div class="collapse-item open">
+      <div class="collapse-head">
+        <span>📋 第1问：变更问题识别</span>
+        <span class="tag tag-hit" style="font-size:11px">4/5分</span>
+      </div>
+      <div class="collapse-body">
+        <p style="font-size:11px;color:var(--text-3);margin-bottom:8px">💡 AI参考答案框架 <span class="ai-inline">AI</span></p>
+        <div style="font-size:12px;color:var(--text-2);padding:10px;background:var(--bg);border-radius:var(--r-xs);line-height:1.6">
+          1. 未走正式变更流程，口头变更不可追溯<br>
+          2. 变更未经过CCB审批<br>
+          3. 变更影响未充分评估（范围、进度、成本）
+        </div>
+        <p style="font-size:11px;color:var(--tencent-blue);margin-top:8px">📌 建议：补充CCB审批流程说明，量化变更对三大基准的影响</p>
+      </div>
+    </div>
+
+    <div class="collapse-item">
+      <div class="collapse-head">
+        <span>📋 第2问：变更影响分析</span>
+        <span class="tag tag-partial" style="font-size:11px">3/5分</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="compare-tabs">
+        <div class="compare-tab active">我的答案</div>
+        <div class="compare-tab">参考答案</div>
+        <div class="compare-tab">对比</div>
+      </div>
+      <div style="font-size:13px;line-height:1.7;color:var(--text-2)">
+        "变更没有走正式流程，<span class="hl-del">项目经理自己决定改了需求</span>，<span class="hl-add">未提交CCB审批</span>。影响了进度，<span class="hl-del">导致延期</span>。"
+      </div>
+    </div>
+
+    <div class="bottom-actions">
+      <button class="btn btn-outline">加入错题</button>
+      <button class="btn btn-primary blue">继续练习 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: 论文批改结果 ==================== -->
+<div class="phone">
+  <div class="page-label">PAGE 4 — 论文批改结果</div>
+  <div class="island"></div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span class="status-icons">5G · 91%</span>
+  </div>
+
+  <div class="page-bar">
+    <span class="back">← 返回</span>
+    <span class="title">批改结果</span>
+    <span class="act">📤 分享</span>
+  </div>
+
+  <div class="scroll">
+    <!-- 评分总览 — 与案例评估页完全一致的 score-hero 结构 -->
+    <div class="score-hero">
+      <div class="score-big blue">52<span class="score-of">/75</span></div>
+      <div class="score-pass good">✅ 预估合格（≥45分线）</div>
+      <div class="dim-bars">
+        <div class="dim-row">
+          <span class="dim-name">实践性</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:80%;background:var(--tencent-blue)"></div></div>
+          <span class="dim-val">16/20</span>
+        </div>
+        <div class="dim-row">
+          <span class="dim-name">逻辑与语言</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:73%;background:var(--warning)"></div></div>
+          <span class="dim-val">11/15</span>
+        </div>
+        <div class="dim-row">
+          <span class="dim-name">反模板化</span>
+          <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:100%;background:var(--success)"></div></div>
+          <span class="dim-val">通过</span>
+        </div>
+      </div>
+      <p style="font-size:10px;color:var(--text-4);margin-top:12px">
+        <span class="ai-inline">AI参考</span> 评分仅供参考，以官方阅卷为准
+      </p>
+    </div>
+
+    <!-- 查重报告 — 与 .card 结构一致 -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:14px;font-weight:600;color:var(--text-0)">🔍 查重风险报告</span>
+        <span style="font-size:24px;font-weight:700;color:var(--success)">12%</span>
+      </div>
+      <div class="progress" style="margin-bottom:6px"><div class="progress-fill" style="width:12%"></div></div>
+      <p style="font-size:12px;color:var(--text-2)">重复率低，论文原创性良好 · 无高风险匹配</p>
+    </div>
+
+    <!-- 逐段批注 -->
+    <div class="sec-title"><h3>📝 逐段批注</h3></div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--success-light);color:var(--success);font-size:11px;font-weight:700">✓</span>
+        <span style="font-size:13px;font-weight:600;color:var(--text-0)">摘要段 · 表现良好</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.6;padding:10px;background:var(--bg);border-radius:var(--r-xs);margin-bottom:8px">
+        "本文以某市智慧政务云平台建设项目为背景，项目总投资3800万元，周期18个月，涉及全市48个委办局的数据迁移与系统整合……"
+      </div>
+      <div style="font-size:12px;line-height:1.6;padding:8px 10px;border-radius:var(--r-xs);background:var(--success-light);color:#135200">
+        💡 <strong>亮点：</strong>项目背景具体（名称、金额、周期、规模），数据真实可信，为全文奠定了扎实的实践基础。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--warning-light);color:var(--warning);font-size:11px;font-weight:700">!</span>
+        <span style="font-size:13px;font-weight:600;color:var(--text-0)">项目背景段 · 需改进</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.6;padding:10px;background:var(--bg);border-radius:var(--r-xs);margin-bottom:8px">
+        "在项目实施过程中，我们遇到了干系人沟通不畅的问题。通过加强沟通管理，定期召开项目例会，确保信息在各方之间顺畅流转……"
+      </div>
+      <div style="font-size:12px;line-height:1.6;padding:8px 10px;border-radius:var(--r-xs);background:var(--warning-light);color:#AD4E00">
+        ⚠️ <strong>问题：</strong>"加强沟通管理""确保信息顺畅流转"属于空泛表述。建议补充具体沟通机制（如双周干系人汇报会、日报制度）和实际案例。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--error-light);color:var(--error);font-size:11px;font-weight:700">✗</span>
+        <span style="font-size:13px;font-weight:600;color:var(--text-0)">管理过程段 · 严重问题</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.6;padding:10px;background:var(--bg);border-radius:var(--r-xs);margin-bottom:8px">
+        "风险管理方面，我们建立了风险登记册，对识别的风险进行分类和优先级排序，制定了风险应对计划……"
+      </div>
+      <div style="font-size:12px;line-height:1.6;padding:8px 10px;border-radius:var(--r-xs);background:var(--error-light);color:#A8071A">
+        ❌ <strong>严重问题：</strong>此段完全模板化。请替换为<strong>具体的风险事件</strong>（如某核心供应商因疫情停工，导致XX模块延期），说明识别、评估和应对该风险的过程与效果。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--success-light);color:var(--success);font-size:11px;font-weight:700">✓</span>
+        <span style="font-size:13px;font-weight:600;color:var(--text-0)">效果总结段 · 表现良好</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.6;padding:10px;background:var(--bg);border-radius:var(--r-xs);margin-bottom:8px">
+        "项目于2025年3月通过验收，较计划提前12天上线。系统运行至今零重大故障，支撑了全市日均10万+笔政务办理。个人在项目中获得PMP认证，并总结出政务云项目'三同步'方法论……"
+      </div>
+      <div style="font-size:12px;line-height:1.6;padding:8px 10px;border-radius:var(--r-xs);background:var(--success-light);color:#135200">
+        💡 <strong>亮点：</strong>量化成果清晰（提前12天、零故障、10万+日均），个人成长与项目结合自然，方法论提炼体现了管理深度。
+      </div>
+    </div>
+
+    <!-- 整体评价 — 与 .card 结构一致 -->
+    <div class="card" style="margin-bottom:12px">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text-0)">📊 整体评价</h4>
+      <ul style="list-style:none">
+        <li style="padding:5px 0;font-size:12px;color:var(--text-2);display:flex;align-items:flex-start;gap:6px;line-height:1.5"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span> 项目背景具体详实，数据充分，体现了真实项目经验</li>
+        <li style="padding:5px 0;font-size:12px;color:var(--text-2);display:flex;align-items:flex-start;gap:6px;line-height:1.5"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span> 论文结构完整，符合"背景→过程→效果"标准框架</li>
+        <li style="padding:5px 0;font-size:12px;color:var(--text-2);display:flex;align-items:flex-start;gap:6px;line-height:1.5"><span style="color:var(--error);font-weight:700;flex-shrink:0">✗</span> 管理过程段存在模板化表述，缺乏具体案例支撑</li>
+        <li style="padding:5px 0;font-size:12px;color:var(--text-2);display:flex;align-items:flex-start;gap:6px;line-height:1.5"><span style="color:var(--error);font-weight:700;flex-shrink:0">✗</span> 风险管理段需替换为真实风险事件与应对措施</li>
+      </ul>
+    </div>
+
+    <!-- 知识点覆盖 — 与 .card 结构一致 -->
+    <div class="card" style="margin-bottom:12px">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text-0)">🏷 知识点覆盖</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="tag tag-hit">沟通管理 ✓</span>
+        <span class="tag tag-hit">范围管理 ✓</span>
+        <span class="tag tag-hit">干系人管理 ✓</span>
+        <span class="tag tag-miss">风险管理 ✗</span>
+        <span class="tag" style="opacity:0.3">成本管理</span>
+        <span class="tag" style="opacity:0.3">质量管理</span>
+      </div>
+      <p style="font-size:11px;color:var(--text-3);margin-top:6px">已覆盖 3/6 核心领域 · 风险管理需重点加强</p>
+    </div>
+
+    <div class="bottom-actions">
+      <button class="btn btn-outline">导出PDF</button>
+      <button class="btn btn-outline">重新批改</button>
+      <button class="btn btn-primary blue">修改论文</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
